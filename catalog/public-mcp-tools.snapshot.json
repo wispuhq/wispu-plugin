@@ -2287,7 +2287,7 @@
               "type": "null"
             }
           ],
-          "description": "A ready Context lead magnet the idea points to (list_content_idea_options), or null."
+          "description": "The idea's call to action: a ready Context offer (group products) or lead magnet (list_content_idea_options), or null."
         },
         "assigned_user_id": {
           "default": null,
@@ -3914,6 +3914,44 @@
     }
   },
   {
+    "name": "get_brain_setup",
+    "title": "Get a Brand's Brain setup and how to finish it",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "preview": {
+          "description": "Platform operators only: shows the setup card on any Brand. Ignored for anyone else.",
+          "type": "string",
+          "enum": [
+            "brain-setup"
+          ]
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "required": [
+        "brand"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "get_brand",
     "title": "Get Brand",
     "annotations": {
@@ -4163,6 +4201,56 @@
       "required": [
         "brand",
         "element_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_context_element_guide",
+    "title": "Get Context element guide",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "element_type": {
+          "type": "string",
+          "enum": [
+            "brand_identity",
+            "target_audience",
+            "value_proposition",
+            "brand_manifiesto",
+            "emotional_triggers",
+            "common_language",
+            "content_rules",
+            "offer",
+            "content_pillar",
+            "lead_magnet",
+            "customer_segment",
+            "brand_voice"
+          ],
+          "description": "The kind of instruction, as element_type in list_context_elements."
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "required": [
+        "brand",
+        "element_type"
       ],
       "additionalProperties": false
     }
@@ -6610,6 +6698,37 @@
     }
   },
   {
+    "name": "get_table_column_widths",
+    "title": "Get the column widths of the person's tables",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "required": [
+        "brand"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "import_knowledge_source",
     "title": "Import Knowledge source",
     "annotations": {
@@ -6850,6 +6969,53 @@
         "external_post_id",
         "expected_revision",
         "variation_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "list_agent_activity",
+    "title": "List agent activity",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "person": {
+          "description": "Only this person's agents. Ignored where you may see only your own.",
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 25
+        },
+        "cursor": {
+          "type": "string",
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "brand"
       ],
       "additionalProperties": false
     }
@@ -8588,6 +8754,11 @@
           "maxLength": 100,
           "description": "The Brand code from list_brands."
         },
+        "include": {
+          "description": "Refs already in use, as upload:<id> or generation:<id> joined by commas (up to 40). The ones not on a shelf come back in inUse.",
+          "type": "string",
+          "maxLength": 4000
+        },
         "idempotency_key": {
           "type": "string",
           "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
@@ -9772,7 +9943,7 @@
           ]
         },
         "max_posts": {
-          "description": "At most this many posts (default 200).",
+          "description": "The older name of limit: posts per page (at most 100 a page). When sent it replaces limit; send the same value with the cursor of the next page.",
           "type": "integer",
           "minimum": 1,
           "maximum": 200
@@ -9786,10 +9957,29 @@
             "copy"
           ]
         },
+        "detail": {
+          "default": "excerpt",
+          "description": "excerpt (the default) cuts each post's snippet to its first 320 characters; full returns the whole text.",
+          "type": "string",
+          "enum": [
+            "excerpt",
+            "full"
+          ]
+        },
         "idempotency_key": {
           "type": "string",
           "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
           "description": "A unique id for this request; reuse it only to retry the same request."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 50
+        },
+        "cursor": {
+          "type": "string",
+          "maxLength": 512
         }
       },
       "required": [
@@ -16595,7 +16785,7 @@
               "type": "null"
             }
           ],
-          "description": "A ready Context lead magnet the idea points to (list_content_idea_options), or null."
+          "description": "The idea's call to action: a ready Context offer (group products) or lead magnet (list_content_idea_options), or null."
         },
         "assigned_user_id": {
           "description": "A Brand member (list_content_idea_options); null leaves the idea unassigned.",
@@ -17527,7 +17717,7 @@
   },
   {
     "name": "update_knowledge_source",
-    "title": "Update Knowledge source",
+    "title": "Archive, restore or rename a Knowledge source",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -17553,13 +17743,21 @@
           "type": "string",
           "enum": [
             "archive",
-            "restore"
-          ]
+            "restore",
+            "rename"
+          ],
+          "description": "archive or restore the source, or rename it."
         },
         "expected_updated_at": {
           "type": "string",
           "format": "date-time",
           "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+        },
+        "display_name": {
+          "description": "The new name, 1 to 200 characters. Required with rename, refused otherwise.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
         },
         "note": {
           "description": "Why the change is asked, shown to the person who approves it.",
@@ -17576,6 +17774,174 @@
         "brand",
         "source_id",
         "action",
+        "expected_updated_at"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "update_media_brand_kit",
+    "title": "Change the Brand's colours and fonts",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "expected_updated_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "updatedAt exactly as get_media_brand_kit answered it, or null when it answered saved: false. A brand kit saved since then answers REVISION_CONFLICT: read it again."
+        },
+        "colors": {
+          "description": "The colours to change, each as a hex value such as #1A2B3C.",
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "enum": [
+              "background",
+              "surface",
+              "text",
+              "muted",
+              "accent",
+              "accentText"
+            ]
+          },
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 32
+          }
+        },
+        "font_pair": {
+          "description": "One of Wispu's font pairs. It replaces the Brand's own fonts when those are set. Send it or fonts, never both.",
+          "type": "string",
+          "enum": [
+            "condensed",
+            "geist",
+            "editorial"
+          ]
+        },
+        "fonts": {
+          "description": "The Brand's own Google Fonts families, by their catalog names; they replace the font pair. null goes back to the font pair.",
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "display": {
+                  "type": "string",
+                  "maxLength": 60
+                },
+                "body": {
+                  "type": "string",
+                  "maxLength": 60
+                }
+              },
+              "required": [
+                "display",
+                "body"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "handle": {
+          "description": "The handle drawn in a piece's footer.",
+          "type": "string",
+          "maxLength": 80
+        },
+        "show_slide_numbers": {
+          "type": "boolean"
+        },
+        "logo": {
+          "description": "People only: the logo image to set, or null to clear it. An agent's request that names the logo is refused; uploading it is a person's, on the Brand Kit page.",
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "upload",
+                    "generation"
+                  ],
+                  "description": "upload: a file from list_media_images; generation: an AI image."
+                },
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "id"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "logo_dark": {
+          "description": "People only: the logo for dark grounds to set, or null to clear it. Optional; dark grounds draw logo without it. An agent's request that names it is refused, like logo.",
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "upload",
+                    "generation"
+                  ],
+                  "description": "upload: a file from list_media_images; generation: an AI image."
+                },
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "id"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "note": {
+          "description": "Why the change is asked, shown to the person who approves it.",
+          "type": "string",
+          "maxLength": 500
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "required": [
+        "brand",
         "expected_updated_at"
       ],
       "additionalProperties": false
@@ -17635,7 +18001,12 @@
           "propertyNames": {
             "type": "string",
             "enum": [
-              "ads-overview"
+              "ads-overview",
+              "ads-campaigns",
+              "ads-search-terms",
+              "ads-keywords",
+              "ads-conversions",
+              "ads-rules"
             ]
           },
           "additionalProperties": {
@@ -17977,6 +18348,58 @@
         "weekly_checkin_time",
         "default_kpi_cadence",
         "idempotency_key"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "update_table_column_widths",
+    "title": "Set the column widths of one of the person's tables",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "table": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]{0,79}$",
+          "description": "The table id, such as ads.metrics.ads."
+        },
+        "widths": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 16,
+            "maximum": 2000
+          },
+          "description": "Every column the person resized, by column id, in pixels (16–2000). Columns left out use their automatic width."
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "required": [
+        "brand",
+        "table",
+        "widths"
       ],
       "additionalProperties": false
     }
