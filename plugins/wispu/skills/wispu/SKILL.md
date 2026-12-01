@@ -37,6 +37,8 @@ tools and how to use them.
 
 - [Context](guides/context.md): Brand documents, Context elements, Knowledge,
   the Brain.
+- [Brain setup](guides/brain-setup.md): setting up a new Brand's Brain step
+  by step.
 - [Ideas](guides/ideas.md): the Ideas board.
 - [Editor](guides/editor.md): pieces, formats, templates, AI writing.
 - [Publishing and calendar](guides/publishing.md): preview, schedule,
