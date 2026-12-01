@@ -1462,7 +1462,7 @@
               "type": "null"
             }
           ],
-          "description": "The long video the piece is cut from: an original of a Creatives project in this Brand. Null detaches it; omit it to keep the current one."
+          "description": "The long video the piece is cut from, when Creatives is open to the Brand: the video_id and source_id of one of the Brand's original recordings there. Null detaches it; omit it to keep the current one."
         },
         "note": {
           "description": "Why you create it, for the activity log.",
@@ -9153,7 +9153,7 @@
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 19,
-                    "description": "Which frame of the static document, from 0."
+                    "description": "Which slide of the image or carousel, from 0."
                   }
                 },
                 "required": [
@@ -9207,7 +9207,7 @@
                 ]
               }
             ],
-            "description": "One Creatives version (resource_id and version_id from list_editorial_media_candidates) in one place of the format: an attachment of a post, a carousel slide, image or video (one per written slide, and a finished carousel may add more up to 10 in all, positions gap-free from 0), the video of a short or long video, one per story; position counts from 0."
+            "description": "One photo or video (resource_id and version_id from list_editorial_media_uploads, get_editorial_media or, when Creatives is open to the Brand, a Creatives version from the list of Creatives a format can use) in one place of the format: an attachment of a post, a carousel slide, image or video (one per written slide, and a finished carousel may add more up to 10 in all, positions gap-free from 0), the video of a short or long video, one per story; position counts from 0."
           },
           "description": "The whole creative; an empty list removes it."
         },
@@ -9457,7 +9457,7 @@
               "type": "null"
             }
           ],
-          "description": "The long video the piece is cut from: an original of a Creatives project in this Brand. Null detaches it; omit it to keep the current one."
+          "description": "The long video the piece is cut from, when Creatives is open to the Brand: the video_id and source_id of one of the Brand's original recordings there. Null detaches it; omit it to keep the current one."
         },
         "note": {
           "description": "Why the change is asked, shown to the person who approves it.",

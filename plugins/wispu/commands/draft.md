@@ -24,7 +24,8 @@ What to draft: $ARGUMENTS
    This spends no credits. Use `request_editor_ai(request, note)` only when
    the person asks Wispu's AI to write it.
 6. Show each format in full, labelled by channel and format. Offer the next
-   step: more formats (`/wispu:repurpose`), adding a photo or video the person has to the post, or
+   step: more formats (`/wispu:repurpose`), adding a photo or video the
+   person has to the post, or
    `/wispu:publish`.
 
 Nothing drafted is published. Never invent facts or results: use a

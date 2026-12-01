@@ -77,12 +77,12 @@ skills, so the tool descriptions guide it.
   can in each Brand, and nothing more. A Brand can turn agents off in its
   settings.
 - Each Brand chooses in Wispu whether its agents' changes apply at once or
-  wait in [Approvals](https://wispu.app/approvals). When one waits, a reply in
-  the chat is never the approval.
+  wait for a person, who approves them on the Brand's Home in Wispu. When one
+  waits, a reply in the chat is never the approval.
 - Publishing, taking a post down and anything that spends credits run only
   when you ask for them in the conversation.
-- Manage or revoke the connection in Wispu, Agente IA
-  ([wispu.app/account/ai-agent](https://wispu.app/account/ai-agent)).
+- Manage or revoke the connection in Wispu, Connect your AI
+  ([wispu.app/account/connect-ai](https://wispu.app/account/connect-ai)).
 
 ## Development
 
@@ -95,4 +95,5 @@ public tools change, a pull request updates the catalog copy.
 
 ## Support
 
-[wispu.app/developers](https://wispu.app/developers)
+- Developer docs and API: [wispu.app/docs](https://wispu.app/docs)
+- Connecting your AI to Wispu: [wispu.app/developers](https://wispu.app/developers)
