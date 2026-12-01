@@ -10,7 +10,10 @@ and AI generations. Images and carousels have their own guide:
   piece, most recently changed first. Follow `cursor` until it ends.
   `get_media_catalog_preview(kind, item_id)` shows one.
 - `get_media_brand_kit` reads the visual identity every new piece starts
-  from. A person edits it in Wispu.
+  from. Change its colours, fonts and handle with
+  `update_media_brand_kit(expected_updated_at, colors, font_pair, fonts, handle, show_slide_numbers, note)`,
+  passing the `updatedAt` you read as `expected_updated_at`. Show the person
+  the values first. Only a person uploads the logos, in Wispu.
 
 ## Ask for a new piece
 
@@ -110,4 +113,12 @@ they were edited.
 - Music and sound effects: `list_media_creative_audio(kind)` and
   `get_media_creative_audio_download(audio_id)`. To add the Brand's own:
   `request_media_creative_audio_upload(intent)`, upload, then
-  `publish_media_creative_audio(reservationId, scope, audio)`.
+  `publish_media_creative_audio(reservationId, scope, audio)`. Upload a
+  track only when the person gives you the file and confirms they hold the
+  rights.
+- The Brand's liked tracks: `set_media_creative_audio_like(audio_id, liked)`
+  likes a track or, with `liked` false, removes the like. It applies at once.
+  When you pick music or effects for a piece, start from the liked ones.
+- `withdraw_media_creative_audio(audio_id)` removes one of the Brand's own
+  tracks. New pieces stop using it, pieces that already use it keep it, and
+  it cannot be restored: upload the file again to use it.

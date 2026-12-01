@@ -11,6 +11,17 @@ not_applicable when it is not this person's or this Brand's to see, or error.
 Never report a section you could not read as zero. Pending approvals are not
 part of it: add `list_approvals` (see [Approvals](approvals.md)).
 
+## Content
+
+When the person asks where their content stands or what happened with it
+lately, call `get_control_center_content(from, to)`. It covers the last 30
+days unless you give `from` and `to` (YYYY-MM-DD, at most 366 days): ideas
+kept, pieces in the Editor, posts on their way out, posts published, and the
+period's latest events (at most 50, newest first). A post that failed on some
+accounts counts as failed. Like Today, each part answers on its own; never
+report one you could not read as zero. When the result says `incomplete`,
+tell the person the list may be missing lines.
+
 ## First steps
 
 `get_first_steps` says which setup steps a new Brand has done: its context
@@ -51,6 +62,17 @@ members keep theirs. A metric whose source is not connected shows nothing.
 - `update_revenue_models(models, expected_revision)` sets how the Brand earns
   money, which decides the metrics that apply.
 
+## What agents did
+
+- `get_agent_overview(from, to)` sums up the work agents did in the Brand
+  over a period: the last 7 days unless you give `from` and `to` (at most 366
+  days). It counts only changes (create, edit, send, delete), never reads.
+- `list_agent_activity(person, limit, cursor)` lists what connected apps and
+  agents changed in the Brand, newest first: the person they acted for, the
+  app, the tool and whether it worked. Requests that wait for a person are in
+  `list_approvals` instead (see [Approvals](approvals.md)). You see what your
+  own person's agents did.
+
 ## Brand and workspace
 
 - `get_me` reads the person; `get_brand` reads the Brand's settings, such as
@@ -63,3 +85,8 @@ members keep theirs. A metric whose source is not connected shows nothing.
   `create_brand_folder(name)`, `update_brand_folder(folder_id, name)`,
   `delete_brand_folder(folder_id)` and
   `move_brand_to_folder(brand_code, folder_id)`.
+- Table column widths belong to each person: `get_table_column_widths`
+  reads the widths this person drew on the Brand's tables, and
+  `update_table_column_widths(table, widths)` replaces one table's widths.
+  An empty `widths` puts the table back on its automatic layout. Other
+  tables and other members keep theirs.

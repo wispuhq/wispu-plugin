@@ -37,6 +37,10 @@ Quote what the tools return. Do not add facts.
 
 ## Context elements
 
+- Before you write or rewrite a foundation, pillar, segment, offer or lead
+  magnet, read `get_context_element_guide(element_type)`: its sections, word
+  limit, language and brief. A ready element that misses its sections or
+  goes over the limit is refused.
 - `create_context_element(group, title, content_md, status, source_url, element_type, note)`
   saves a new element. Use `status` draft unless the person wants it used
   now: only ready elements go into what Wispu writes.
@@ -53,6 +57,11 @@ Quote what the tools return. Do not add facts.
 - `import_knowledge_source(url, kind, note)` reads one public page into
   Knowledge. `update_knowledge_source(source_id, action, expected_updated_at, note)`
   refreshes or removes a source.
+
+## Setting up a new Brand
+
+To set up a Brand's whole Brain step by step, use
+[Brain setup](brain-setup.md).
 
 ## AI help with Context (spends credits)
 

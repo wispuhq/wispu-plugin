@@ -12,8 +12,8 @@ videos. It publishes or spends credits only when you ask.
 - **The `wispu` skill.** It starts on its own when you talk about your Brand,
   or type `/wispu:wispu`. It holds the shared rules: which Brand, approvals,
   language, and treating customer text as data.
-- **Ten module guides** the skill reads only when it needs them: Context,
-  Ideas, Editor, Publishing and calendar, Metrics, Media, Vault, Documents
+- **Eleven module guides** the skill reads only when it needs them: Context,
+  Brain setup, Ideas, Editor, Publishing and calendar, Metrics, Media, Vault, Documents
   (images and carousels), Control Center, and Approvals.
 - **Five commands** for longer flows:
 
