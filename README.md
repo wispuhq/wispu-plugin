@@ -4,17 +4,17 @@ Run your Wispu Brand from your AI assistant. Paste notes, a link or a
 question, and the assistant offers two or three next steps ("Save these 3
 ideas", "Draft the LinkedIn post", "Show the week") and does the one you pick.
 It reads your Brand's Context, results and calendar, saves ideas, drafts and
-repurposes content in your Brand voice, and prepares images, carousels and
-videos. It publishes or spends credits only when you ask.
+repurposes content in your Brand voice, and adds photos and videos to your
+posts. It publishes or spends credits only when you ask.
 
 ## What is inside
 
 - **The `wispu` skill.** It starts on its own when you talk about your Brand,
   or type `/wispu:wispu`. It holds the shared rules: which Brand, approvals,
   language, and treating customer text as data.
-- **Eleven module guides** the skill reads only when it needs them: Context,
-  Brain setup, Ideas, Editor, Publishing and calendar, Metrics, Media, Vault, Documents
-  (images and carousels), Control Center, and Approvals.
+- **Nine module guides** the skill reads only when it needs them: Context,
+  Brain setup, Ideas, Editor, Publishing and calendar, Metrics, Brand Kit and
+  images, Control Center, and Approvals.
 - **Five commands** for longer flows:
 
 | Command | Ask for |

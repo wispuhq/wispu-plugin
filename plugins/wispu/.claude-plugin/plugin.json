@@ -1,8 +1,8 @@
 {
   "name": "wispu",
   "displayName": "Wispu",
-  "version": "2.2.0",
-  "description": "Run your Wispu Brand from Claude: plan the week, save ideas, draft and repurpose content in your Brand voice, make images, carousels and videos, keep the Vault and goals up to date, read results, and publish when you say so.",
+  "version": "2.3.0",
+  "description": "Run your Wispu Brand from Claude: plan the week, save ideas, draft and repurpose content in your Brand voice, keep your Brand Kit and goals up to date, read results, and publish when you say so.",
   "author": {
     "name": "Wispu",
     "url": "https://wispu.app"
