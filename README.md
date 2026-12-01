@@ -1,4 +1,4 @@
-# Wispu plugin for Claude Code and Cursor
+# Wispu plugin for Claude, Cursor and ChatGPT
 
 Run your Wispu Brand from your AI assistant. Paste notes, a link or a
 question, and the assistant offers two or three next steps ("Save these 3
