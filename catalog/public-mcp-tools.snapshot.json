@@ -16190,6 +16190,56 @@
     }
   },
   {
+    "name": "search_content",
+    "title": "Search the Brand's content",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "q": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "max_results": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,1}$"
+            }
+          ]
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "required": [
+        "brand",
+        "q"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "search_vault_creators",
     "title": "Find creators to import",
     "annotations": {
