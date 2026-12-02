@@ -2760,6 +2760,28 @@
     }
   },
   {
+    "name": "get_inbox_mail_notices",
+    "title": "Get Inbox email notices",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "get_knowledge_note",
     "title": "Get Knowledge note",
     "annotations": {
@@ -8421,6 +8443,34 @@
         "work_id",
         "variation_id",
         "status"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "set_inbox_mail_notices",
+    "title": "Set Inbox email notices",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "required": [
+        "enabled"
       ],
       "additionalProperties": false
     }
