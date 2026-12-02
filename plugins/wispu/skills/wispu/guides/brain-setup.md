@@ -1,14 +1,14 @@
 # Brain setup
 
-The Brain is a Brand's setup: what it knows, its story, its look and its
-references. Every piece Wispu writes or designs reads from it, so set it up
+The Brain is a Brand's setup: what it knows, its story and its look. Every piece Wispu writes or designs reads from it, so set it up
 before you write or design for a new Brand. In Wispu the person can start
 this from "Do it with Claude".
 
 ## Read the procedure
 
 `get_brain_setup` returns the steps in order: knowledge, brand_story, look,
-logo, logo_dark (optional), references and style (optional). Follow what it
+logo, logo_dark (optional), references and style (optional; both come back
+not_applicable unless the Brand has the Vault). Follow what it
 returns rather than a plan of your own. For each step it says:
 
 - `state`: done, todo, not_applicable (skip it) or error.

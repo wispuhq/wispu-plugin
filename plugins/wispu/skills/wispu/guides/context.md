@@ -15,6 +15,10 @@ Wispu writes for the Brand reads from here.
   or sources. `get_context_element(element_id)` reads one in full,
   `get_element_provenance(element_id)` says where it came from, and
   `list_element_versions(element_id)` lists its versions.
+- `search_content(q, max_results)` finds the Brand's Context elements and
+  Ideas by words in their title or text, and Editor pieces by title (`q` at
+  least 2 characters; `max_results` per type, up to 10), each with a link
+  where it opens in Wispu.
 - `search_brain(query, max_results)` answers a question from everything the
   Brand has. `search_brand_knowledge(query, kind)` searches only Knowledge.
 - `list_knowledge_sources(view)` lists Knowledge sources;

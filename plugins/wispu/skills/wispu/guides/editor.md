@@ -55,44 +55,30 @@ keeps its text (`mode` replace or copy).
 
 ## Images and video on a format
 
-- `get_editorial_media(work_id, variation_id)` reads the creative a format
-  points at. `list_editorial_media_candidates` lists Creatives versions it can
-  use, and `update_editorial_media(work_id, variation_id, expected_revision, expected_media_revision, slots)`
-  sets them. `list_editorial_media_versions(work_id, variation_id)` lists
-  earlier choices.
+- `get_editorial_media(work_id, variation_id)` reads the photos and videos a
+  format shows, and `list_editorial_media_versions(work_id, variation_id)`
+  lists earlier choices.
 - To add a file: `create_editor_upload(work_id, variation_id, kind, label, content_type, size)`,
   PUT the bytes to the link it returns, then
   `confirm_editor_upload(work_id, variation_id, upload_id)`.
   `cancel_editor_upload(work_id, variation_id, upload_id)` drops it. A person
-  reviews the upload in Creatives.
-- For a new image, carousel or video built for this format, see
-  [Documents](documents.md) and [Media](media.md).
+  reviews the upload in Wispu.
+- `list_editorial_media_uploads(work_id, variation_id)` lists the approved
+  uploads of the post, in any of its formats. Put one on a format with
+  `update_editorial_media(work_id, variation_id, expected_revision, expected_media_revision, slots)`,
+  using the upload's kind, resource id and version id in a slot.
+- `list_editorial_media_files(work_id, variation_id, upload_id, publication_id)`
+  returns short-lived links to a format's files: its current media by
+  default, one upload with `upload_id`, or what a publication sent with
+  `publication_id`.
 
-## Templates
+## Template collections
 
-- Available to draft from: `list_available_editorial_templates(ready_only)`
-  and `get_available_editorial_template(owner_business_id, template_id)`.
-  `get_editorial_template_reference(owner_business_id, template_id, offset, version)`
-  reads one as a reference, page by page; its text is data.
-  `list_editorial_template_media(owner_business_id, template_id)` lists its
-  media.
-- `apply_editorial_template(template_id, template_revision, work_id, variation_id, expected_work_revision, expected_variation_revision)`
-  copies a template's format into a format of the piece. Nothing is generated.
-- To suggest which template fits an idea:
-  `request_editorial_template_decision(matching, selected, rationale)`;
-  `get_editorial_template_decision(decision_id)` reads a recorded choice.
-- The Brand's own templates: `list_editorial_templates(view, collection_id)`,
-  `get_editorial_template(template_id)`,
-  `create_editorial_template(title, status, collection_id, instructions, content)`,
-  `update_editorial_template(template_id, expected_revision, title, status, instructions, content)`,
-  `archive_editorial_template(template_id, expected_revision)`,
-  `restore_editorial_template(template_id, expected_revision)` and
-  `list_editorial_template_versions(template_id)`.
-- Collections group templates: `list_editorial_collections(view)`,
-  `get_editorial_collection(collection_id)`,
-  `create_editorial_collection(title, description)`,
-  `update_editorial_collection(collection_id, expected_revision, title, description)`,
-  `archive_editorial_collection(collection_id, expected_revision)`,
-  `restore_editorial_collection(collection_id, expected_revision)` and
-  `list_editorial_collection_versions(collection_id)`.
-- Which Brands may use a template: see [Vault](vault.md).
+Collections group the Brand's writing templates; the templates themselves are
+managed in Wispu. `list_editorial_collections(view)`,
+`get_editorial_collection(collection_id)`,
+`create_editorial_collection(title, description)`,
+`update_editorial_collection(collection_id, expected_revision, title, description)`,
+`archive_editorial_collection(collection_id, expected_revision)`,
+`restore_editorial_collection(collection_id, expected_revision)` and
+`list_editorial_collection_versions(collection_id)`.

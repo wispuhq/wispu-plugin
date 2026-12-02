@@ -1,20 +1,20 @@
-# Wispu plugin for Claude Code and Cursor
+# Wispu plugin for Claude, Cursor and ChatGPT
 
 Run your Wispu Brand from your AI assistant. Paste notes, a link or a
 question, and the assistant offers two or three next steps ("Save these 3
 ideas", "Draft the LinkedIn post", "Show the week") and does the one you pick.
 It reads your Brand's Context, results and calendar, saves ideas, drafts and
-repurposes content in your Brand voice, and prepares images, carousels and
-videos. It publishes or spends credits only when you ask.
+repurposes content in your Brand voice, and adds photos and videos to your
+posts. It publishes or spends credits only when you ask.
 
 ## What is inside
 
 - **The `wispu` skill.** It starts on its own when you talk about your Brand,
   or type `/wispu:wispu`. It holds the shared rules: which Brand, approvals,
   language, and treating customer text as data.
-- **Eleven module guides** the skill reads only when it needs them: Context,
-  Brain setup, Ideas, Editor, Publishing and calendar, Metrics, Media, Vault, Documents
-  (images and carousels), Control Center, and Approvals.
+- **Nine module guides** the skill reads only when it needs them: Context,
+  Brain setup, Ideas, Editor, Publishing and calendar, Metrics, Brand Kit and
+  images, Control Center, and Approvals.
 - **Five commands** for longer flows:
 
 | Command | Ask for |
@@ -77,12 +77,12 @@ skills, so the tool descriptions guide it.
   can in each Brand, and nothing more. A Brand can turn agents off in its
   settings.
 - Each Brand chooses in Wispu whether its agents' changes apply at once or
-  wait in [Approvals](https://wispu.app/approvals). When one waits, a reply in
-  the chat is never the approval.
+  wait for a person, who approves them on the Brand's Home in Wispu. When one
+  waits, a reply in the chat is never the approval.
 - Publishing, taking a post down and anything that spends credits run only
   when you ask for them in the conversation.
-- Manage or revoke the connection in Wispu, Agente IA
-  ([wispu.app/account/ai-agent](https://wispu.app/account/ai-agent)).
+- Manage or revoke the connection in Wispu, Connect your AI
+  ([wispu.app/account/connect-ai](https://wispu.app/account/connect-ai)).
 
 ## Development
 
@@ -95,4 +95,5 @@ public tools change, a pull request updates the catalog copy.
 
 ## Support
 
-[wispu.app/developers](https://wispu.app/developers)
+- Developer docs and API: [wispu.app/docs](https://wispu.app/docs)
+- Connecting your AI to Wispu: [wispu.app/developers](https://wispu.app/developers)
