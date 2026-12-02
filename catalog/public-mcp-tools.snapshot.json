@@ -696,7 +696,7 @@
           "default": "",
           "type": "string",
           "maxLength": 100000,
-          "description": "The idea itself, as Markdown (at most 100 KB)."
+          "description": "The idea itself, as Markdown (at most 100 KB). Supported Markdown: paragraphs, `- ` and `1. ` lists (two spaces per level), `**bold**`, `_italic_`, `<u>underline</u>`, `[links](https://…)`, and `#` to `######` headings, which Wispu shows as bold paragraphs. Kept as literal text: `#tag` with no space, a lone `#`, seven or more `#`, and a `#` inside a list item. On save, a line nobody edited keeps its stored text byte for byte; a heading edited in Wispu is saved back as `**bold**` text."
         },
         "stage": {
           "default": "idea",
@@ -1361,7 +1361,7 @@
           "default": "",
           "type": "string",
           "maxLength": 200000,
-          "description": "The piece's brief, as Markdown (at most 200,000 bytes). A piece with a work order needs a brief of 2 to 12,000 characters."
+          "description": "The piece's brief, as Markdown (at most 200,000 bytes). A piece with a work order needs a brief of 2 to 12,000 characters. Supported Markdown: paragraphs, `- ` and `1. ` lists (two spaces per level), `**bold**`, `_italic_`, `<u>underline</u>`, `[links](https://…)`, and `#` to `######` headings, which Wispu shows as bold paragraphs. Kept as literal text: `#tag` with no space, a lone `#`, seven or more `#`, and a `#` inside a list item. On save, a line nobody edited keeps its stored text byte for byte; a heading edited in Wispu is saved back as `**bold**` text."
         },
         "assignment": {
           "anyOf": [
@@ -8756,7 +8756,7 @@
         "content_md": {
           "type": "string",
           "maxLength": 100000,
-          "description": "The idea itself, as Markdown (at most 100 KB)."
+          "description": "The idea itself, as Markdown (at most 100 KB). Supported Markdown: paragraphs, `- ` and `1. ` lists (two spaces per level), `**bold**`, `_italic_`, `<u>underline</u>`, `[links](https://…)`, and `#` to `######` headings, which Wispu shows as bold paragraphs. Kept as literal text: `#tag` with no space, a lone `#`, seven or more `#`, and a `#` inside a list item. On save, a line nobody edited keeps its stored text byte for byte; a heading edited in Wispu is saved back as `**bold**` text."
         },
         "stage": {
           "type": "string",
@@ -9356,7 +9356,7 @@
         "brief_md": {
           "type": "string",
           "maxLength": 200000,
-          "description": "The piece's brief, as Markdown (at most 200,000 bytes). A piece with a work order needs a brief of 2 to 12,000 characters."
+          "description": "The piece's brief, as Markdown (at most 200,000 bytes). A piece with a work order needs a brief of 2 to 12,000 characters. Supported Markdown: paragraphs, `- ` and `1. ` lists (two spaces per level), `**bold**`, `_italic_`, `<u>underline</u>`, `[links](https://…)`, and `#` to `######` headings, which Wispu shows as bold paragraphs. Kept as literal text: `#tag` with no space, a lone `#`, seven or more `#`, and a `#` inside a list item. On save, a line nobody edited keeps its stored text byte for byte; a heading edited in Wispu is saved back as `**bold**` text."
         },
         "assignment": {
           "anyOf": [
