@@ -1,5 +1,9 @@
 # Wispu plugin for Claude, Cursor and ChatGPT
 
+[![CI](https://github.com/wispuhq/wispu-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/wispuhq/wispu-plugin/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/wispuhq/wispu-plugin)](https://github.com/wispuhq/wispu-plugin/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Run your Wispu Brand from your AI assistant. Paste notes, a link or a
 question, and the assistant offers two or three next steps ("Save these 3
 ideas", "Draft the LinkedIn post", "Show the week") and does the one you pick.
@@ -93,7 +97,11 @@ also fails when a public tool is named in no guide, and blocks retired and
 non-public names. CI runs it on every push and pull request. When the
 public tools change, a pull request updates the catalog copy.
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) to propose a change and
+[CHANGELOG.md](CHANGELOG.md) for what each release changed.
+
 ## Support
 
 - Developer docs and API: [wispu.app/docs](https://wispu.app/docs)
 - Connecting your AI to Wispu: [wispu.app/developers](https://wispu.app/developers)
+- Security issues: report them privately, see [SECURITY.md](SECURITY.md)

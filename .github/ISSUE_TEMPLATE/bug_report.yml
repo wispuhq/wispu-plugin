@@ -1,0 +1,34 @@
+name: Bug report
+description: The assistant did something wrong with the plugin installed.
+labels: [bug]
+body:
+  - type: dropdown
+    id: client
+    attributes:
+      label: Assistant
+      options:
+        - Claude Code
+        - Claude (web or desktop)
+        - Cursor
+        - ChatGPT
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      placeholder: "2.3.0"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you asked, what the assistant did, and the tool it called if you know it. Leave out customer data and anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
