@@ -19,10 +19,11 @@ posts. It publishes or spends credits only when you ask.
 - **Nine module guides** the skill reads only when it needs them: Context,
   Brain setup, Ideas, Editor, Publishing and calendar, Metrics, Brand Kit and
   images, Control Center, and Approvals.
-- **Five commands** for longer flows:
+- **Six commands** for longer flows:
 
 | Command | Ask for |
 | --- | --- |
+| `/wispu:setup` | "Set up my new Brand." |
 | `/wispu:plan-week` | "Plan next week's posts." |
 | `/wispu:draft` | "Write a LinkedIn post and a carousel about this idea." |
 | `/wispu:repurpose` | "Turn this post into a thread and a newsletter section." |
@@ -74,6 +75,18 @@ Project, or ask Claude to follow it.
 Settings, Connectors (developer mode), Create, URL
 `https://wispu.app/api/mcp`, authentication OAuth. ChatGPT does not load
 skills, so the tool descriptions guide it.
+
+## Set up a new Brand
+
+Run `/wispu:setup` first. It reads the Brand's Brain setup in Wispu and walks
+through what is missing, one step at a time: what the Brand knows, its story,
+its colours and fonts, its logo and, if the Brand has the Vault, the posts
+it likes. You upload the logo yourself. The dark logo and a style of the
+Brand's own are optional extras at the end. Steps that spend credits start only after you say yes. At the end
+it offers a first post.
+
+`/wispu:draft`, `/wispu:repurpose` and `/wispu:plan-week` check the setup too,
+and tell you in one line what is missing, without stopping.
 
 ## Access and approvals
 

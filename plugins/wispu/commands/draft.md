@@ -8,6 +8,11 @@ argument-hint: "[idea, topic or link]"
 Follow the rules of the wispu skill. Use its Editor guide for tool details.
 What to draft: $ARGUMENTS
 
+Before you start, read `get_brain_setup` once. If a required step is not
+done (todo or error), name the missing steps by their labels in one line
+(drafts will sound less like the Brand until they are done) and offer
+`/wispu:setup`. Do not stop: carry on with what the person asked.
+
 1. Find the source: a saved idea (`list_content_ideas(search)`), an existing
    piece (`list_editorial_work(query)`), or the text the person gave. Reuse a
    piece on the same topic instead of creating a second one.
