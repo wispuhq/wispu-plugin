@@ -5850,6 +5850,37 @@
     }
   },
   {
+    "name": "mark_context_reviewed",
+    "title": "Mark the Brand's Context as reviewed",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "required": [
+        "brand"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "move_brand_to_folder",
     "title": "Move Brand to folder",
     "annotations": {
