@@ -1776,9 +1776,10 @@
           "type": "string",
           "enum": [
             "dependency",
-            "savedView"
+            "savedView",
+            "weeklyPriority"
           ],
-          "description": "Only dependencies and saved views can be deleted."
+          "description": "Only dependencies, saved views and a week's priority can be deleted."
         },
         "expected_revision": {
           "type": "integer",
@@ -8211,7 +8212,8 @@
             "plan",
             "dependency",
             "issue",
-            "savedView"
+            "savedView",
+            "weeklyPriority"
           ],
           "description": "Which kind of record this is."
         },
