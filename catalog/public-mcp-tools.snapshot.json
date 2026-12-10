@@ -9724,7 +9724,7 @@
   },
   {
     "name": "update_media_brand_kit",
-    "title": "Change the Brand's colours and fonts",
+    "title": "Change the Brand's colours, fonts and favicon",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -9846,6 +9846,34 @@
         },
         "logo_dark": {
           "description": "People only: the logo for dark grounds to set, or null to clear it. Optional; dark grounds draw logo without it. An agent's request that names it is refused, like logo.",
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "upload",
+                    "generation"
+                  ],
+                  "description": "upload: a file from list_media_images; generation: an AI image."
+                },
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "id"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "favicon": {
+          "description": "The Brand's favicon, the square icon its site shows in a browser tab: an image from list_media_images (source upload) to set, or null to clear it. Omit it to keep the saved one. Agents may ask for it; the request follows the Brand's Approvals setting like the colours.",
           "anyOf": [
             {
               "type": "object",
