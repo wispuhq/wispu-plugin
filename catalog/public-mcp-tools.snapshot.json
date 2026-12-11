@@ -8402,6 +8402,15 @@
             }
           ]
         },
+        "scope": {
+          "default": "brand",
+          "description": "brand (default): only what is in the Brand's Brain; the reading list and Our Picks answer out_of_scope. ideas: also the reading list and Our Picks, only when looking for content ideas.",
+          "type": "string",
+          "enum": [
+            "brand",
+            "ideas"
+          ]
+        },
         "idempotency_key": {
           "type": "string",
           "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
