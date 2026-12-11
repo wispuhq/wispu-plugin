@@ -1776,9 +1776,10 @@
           "type": "string",
           "enum": [
             "dependency",
-            "savedView"
+            "savedView",
+            "weeklyPriority"
           ],
-          "description": "Only dependencies and saved views can be deleted."
+          "description": "Only dependencies, saved views and a week's priority can be deleted."
         },
         "expected_revision": {
           "type": "integer",
@@ -2100,6 +2101,63 @@
         "brand"
       ],
       "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_brand_context_pack",
+    "title": "Get the Brand context pack",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "task": {
+          "description": "The piece you are about to write, in your words (the text you would pass to search_brain as query), e.g. \"Instagram post announcing the March course\". Without it the pack returns the documents only and runs no search.",
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2000
+        },
+        "max_results": {
+          "default": 6,
+          "description": "How many cited excerpts, 1 to 30. Ignored without task.",
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            },
+            {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,1}$"
+            }
+          ]
+        },
+        "keys": {
+          "description": "Only these documents, comma-separated: brand_voice, icp, offerings, messaging. All of them by default.",
+          "type": "string",
+          "pattern": "^(?:brand_voice|icp|offerings|messaging)(?:,(?:brand_voice|icp|offerings|messaging))*$"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "brand"
+      ]
     }
   },
   {
@@ -2756,6 +2814,28 @@
         "brand",
         "idea_id"
       ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_inbox_mail_notices",
+    "title": "Get Inbox email notices",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
       "additionalProperties": false
     }
   },
@@ -5827,6 +5907,37 @@
     }
   },
   {
+    "name": "mark_context_reviewed",
+    "title": "Mark the Brand's Context as reviewed",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "required": [
+        "brand"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "move_brand_to_folder",
     "title": "Move Brand to folder",
     "annotations": {
@@ -6482,6 +6593,43 @@
         "brand",
         "request",
         "idempotency_key"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "reconcile_context_ai_task",
+    "title": "Reconcile Context AI task",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "task_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "required": [
+        "brand",
+        "task_id"
       ],
       "additionalProperties": false
     }
@@ -8152,7 +8300,8 @@
             "plan",
             "dependency",
             "issue",
-            "savedView"
+            "savedView",
+            "weeklyPriority"
           ],
           "description": "Which kind of record this is."
         },
@@ -8251,6 +8400,15 @@
               "type": "string",
               "pattern": "^[1-9][0-9]{0,1}$"
             }
+          ]
+        },
+        "scope": {
+          "default": "brand",
+          "description": "brand (default): only what is in the Brand's Brain; the reading list and Our Picks answer out_of_scope. ideas: also the reading list and Our Picks, only when looking for content ideas.",
+          "type": "string",
+          "enum": [
+            "brand",
+            "ideas"
           ]
         },
         "idempotency_key": {
@@ -8421,6 +8579,34 @@
         "work_id",
         "variation_id",
         "status"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "set_inbox_mail_notices",
+    "title": "Set Inbox email notices",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "required": [
+        "enabled"
       ],
       "additionalProperties": false
     }
@@ -9604,7 +9790,7 @@
   },
   {
     "name": "update_media_brand_kit",
-    "title": "Change the Brand's colours and fonts",
+    "title": "Change the Brand's colours, fonts and favicon",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -9726,6 +9912,34 @@
         },
         "logo_dark": {
           "description": "People only: the logo for dark grounds to set, or null to clear it. Optional; dark grounds draw logo without it. An agent's request that names it is refused, like logo.",
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "upload",
+                    "generation"
+                  ],
+                  "description": "upload: a file from list_media_images; generation: an AI image."
+                },
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "id"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "favicon": {
+          "description": "The Brand's favicon, the square icon its site shows in a browser tab: an image from list_media_images (source upload) to set, or null to clear it. Omit it to keep the saved one. Agents may ask for it; the request follows the Brand's Approvals setting like the colours.",
           "anyOf": [
             {
               "type": "object",
