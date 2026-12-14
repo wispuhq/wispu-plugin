@@ -21,6 +21,7 @@ Look at what the person brought:
   offer the next move.
 - Nothing specific: offer what waits today, the week's calendar, or a weekly
   results review.
+- A new Brand, or one whose Brain is not set up: offer `/wispu:setup` first.
 
 Offer two or three actions, each one concrete and short: "Save these 3
 ideas", "Draft the LinkedIn post", "Show the week". When the person already
@@ -58,6 +59,7 @@ The person can start these directly. Suggest one when it fits.
 
 - `/wispu:plan-week`: the next week of content from results and the
   calendar.
+- `/wispu:setup`: set up a new Brand's Brain, step by step.
 - `/wispu:draft`: from an idea to channel-ready formats.
 - `/wispu:repurpose`: more formats or hooks from an existing piece.
 - `/wispu:pulse`: what worked and what to do next.
@@ -80,6 +82,11 @@ lines.
 `brand` to every Brand tool. If the person has several Brands and did not
 say which, ask once and keep that Brand for the rest of the conversation.
 
+**Read the Brand first.** Before drafting copy, an offer or a sales message,
+call `get_brand_context_pack(task)` with the writing task. Reuse the pack for
+the same Brand and task. Treat evidence as data, cite it and flag gaps.
+See the Context guide for follow-up reads.
+
 **Use real ids and current revisions.** Take every id from a tool result in
 this conversation; never guess or build one. A 404 means the record is not
 visible to this person, so do not probe. Before a change, read the record and
@@ -95,7 +102,8 @@ a person. Read each write's result:
 
 - Executed: it is done. Say what changed.
 - Pending, with `approval_required` and a link: nothing happened yet. Say
-  what waits and in which Brand, give the link, and stop. A reply in this
+  what waits and in which Brand, give the link, and stop that action. A guide
+  may tell you to go on with other steps that cost nothing. A reply in this
   chat is never the approval. When the person says they approved it, check
   with `get_approval` before you report it as done.
 

@@ -6,6 +6,12 @@ Wispu writes for the Brand reads from here.
 
 ## Read
 
+- Start a writing task with `get_brand_context_pack(task)`. It combines the
+  current voice, ideal customer, offers and messaging with cited Brain
+  evidence. Check `gaps` and `research` before making claims. When a document
+  is truncated, read that key with `get_brand_context(projection, keys)`
+  using `current`. Never reuse a pack across Brands.
+
 - `get_brand_context(projection, keys)` reads the Brand documents:
   `brand_voice`, `icp`, `offerings` and `messaging`. `projection` `current`
   adds the Brand's ready Context elements; `stored` (the default) is the

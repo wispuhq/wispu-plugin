@@ -19,10 +19,11 @@ posts. It publishes or spends credits only when you ask.
 - **Nine module guides** the skill reads only when it needs them: Context,
   Brain setup, Ideas, Editor, Publishing and calendar, Metrics, Brand Kit and
   images, Control Center, and Approvals.
-- **Five commands** for longer flows:
+- **Six commands** for longer flows:
 
 | Command | Ask for |
 | --- | --- |
+| `/wispu:setup` | "Set up my new Brand." |
 | `/wispu:plan-week` | "Plan next week's posts." |
 | `/wispu:draft` | "Write a LinkedIn post and a carousel about this idea." |
 | `/wispu:repurpose` | "Turn this post into a thread and a newsletter section." |
@@ -75,13 +76,29 @@ Settings, Connectors (developer mode), Create, URL
 `https://wispu.app/api/mcp`, authentication OAuth. ChatGPT does not load
 skills, so the tool descriptions guide it.
 
+## Set up a new Brand
+
+Run `/wispu:setup` to see what your Brand needs. The assistant reads
+`get_brain_setup` and walks through Context review, the Brand Kit's colours
+and fonts, references and style, in that order. It follows the required steps
+for your Brand, skips anything that doesn't apply and offers optional style
+last, only if you want it.
+
+If there are drafts, you choose which ones Wispu can use. Reviewing them
+doesn't start a new generation. The assistant explains pending work and
+continues with free steps it can do independently. New paid work needs your
+permission. At the end it offers a first post.
+
+`/wispu:draft`, `/wispu:repurpose` and `/wispu:plan-week` check the setup too,
+and tell you in one line what is missing, without stopping.
+
 ## Access and approvals
 
 - The assistant works with your own Wispu login: it sees and does what you
   can in each Brand, and nothing more. A Brand can turn agents off in its
   settings.
 - Each Brand chooses in Wispu whether its agents' changes apply at once or
-  wait for a person, who approves them on the Brand's Home in Wispu. When one
+  wait for a person, who decides in Wispu under Approvals. When one
   waits, a reply in the chat is never the approval.
 - Publishing, taking a post down and anything that spends credits run only
   when you ask for them in the conversation.
@@ -96,6 +113,9 @@ this README, the skill, its guides and the commands against
 also fails when a public tool is named in no guide, and blocks retired and
 non-public names. CI runs it on every push and pull request. When the
 public tools change, a pull request updates the catalog copy.
+
+Run `node --test scripts/setup.test.mjs` to check the setup guide against
+simulated draft reviews, permissions and pending work.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to propose a change and
 [CHANGELOG.md](CHANGELOG.md) for what each release changed.

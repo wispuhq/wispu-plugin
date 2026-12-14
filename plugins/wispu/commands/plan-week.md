@@ -8,6 +8,11 @@ argument-hint: "[Brand or focus]"
 Follow the rules of the wispu skill (Brand, ids, approvals, customer text).
 Focus from the person, if any: $ARGUMENTS
 
+Before you start, read `get_brain_setup` once. If a required step is not
+done (todo or error), name the missing steps by their labels in one line
+(drafts will sound less like the Brand until they are done) and offer
+`/wispu:setup`. Do not stop: carry on with what the person asked.
+
 1. What is already coming: `list_publications(from, to)` for the next 14
    days, and `list_approvals(status)` with status open. Do not plan over scheduled
    posts.
