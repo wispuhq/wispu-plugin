@@ -4,6 +4,19 @@ All notable changes to the Wispu plugin. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [semantic versioning](https://semver.org).
 
+## [2.5.0] - 2026-12-13
+
+### Added
+
+- Read the Brand context pack before writing. Record Context reviews,
+  reconcile expired tasks and manage personal Inbox email notices on request.
+  The guides now cover 161 public tools.
+
+### Fixed
+
+- Setup shows drafts for review while other requests wait. It respects
+  read-only access and avoids repeating paid work.
+
 ## [2.4.0] - 2026-12-09
 
 ### Added
@@ -46,6 +59,7 @@ All notable changes to the Wispu plugin. The format follows
 
 - A guide for every public tool, checked in CI against the Wispu catalog.
 
+[2.5.0]: https://github.com/wispuhq/wispu-plugin/releases/tag/v2.5.0
 [2.4.0]: https://github.com/wispuhq/wispu-plugin/releases/tag/v2.4.0
 [2.3.0]: https://github.com/wispuhq/wispu-plugin/releases/tag/v2.3.0
 [2.2.0]: https://github.com/wispuhq/wispu-plugin/releases/tag/v2.2.0

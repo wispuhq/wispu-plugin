@@ -19,9 +19,9 @@ done (todo or error), name the missing steps by their labels in one line
 2. If there is no piece, create it with
    `create_editorial_work(title, idea_id, brief_md)`. The brief holds the
    angle, key points, audience and call to action.
-3. Read the Brand: `get_brand_context(projection, keys)` for voice and
-   messaging, `search_brain(query)` for facts, and
-   `list_context_elements(group)` with writing-examples.
+3. Use the Brand's `get_brand_context_pack(task)` for this draft's voice,
+   messaging and cited facts. Use `list_context_elements(group)` with
+   writing-examples when you need a sample.
 4. Ask which channels and formats if the person did not say. Default to one
    LinkedIn text post.
 5. Write each format yourself and save it with

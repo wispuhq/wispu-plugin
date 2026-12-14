@@ -12,22 +12,23 @@ Which Brand: $ARGUMENTS
 1. Pick the Brand with `list_brands` and read its setup with
    `get_brain_setup`. Tell the person in one line how many required steps
    are done and which one comes next.
-2. Work the required todo steps in order, one at a time. Use only the tools
-   each step lists. Skip not_applicable steps. A step with `waiting` set is
-   already under way: say why it waits and move on. An error step: follow
-   its `retry` once; if it fails again, tell the person what its `fix` says.
-3. A step whose `agent_can_finish` is false belongs to the person, such as the
-   logo upload: tell them what its `fix` says, give them its `url`, and go on
-   with the next step.
-4. Before a step that spends credits, tell the person what it does and its
-   `ceiling_credits`, and start it only on their yes. If it waits for
-   approval in Wispu, give them the link and go on with the free steps.
-   Never send again a request that is still waiting.
-5. Generated Context elements arrive as drafts. Show each one, and mark ready
-   only the ones the person accepts.
-6. When every step you can do is done, read `get_brain_setup` again and say
-   what is left and who does it. Then offer a first piece with
-   `/wispu:draft`.
-
-Optional steps (the dark logo, a style of the Brand's own) come last, and
-only if the person wants them.
+2. Check permissions first. With read-only access or `agent_can_finish`
+   false, explain `fix`, share `url` when present and make no changes to that
+   step. Follow the Brain setup guide's waiting rules.
+   Skip done and `not_applicable` steps. While any step has `waiting` set,
+   never start or retry paid work, including generation.
+   - For `drafts_to_review`, show all accessible drafts for explicit review,
+     even if another request is pending. With write access, mark only the
+     drafts the person accepts. If none are accepted, use
+     `mark_context_reviewed` only with write access and after
+     explicit confirmation that they reviewed everything. Never infer consent.
+   - For `approval_pending`, `running` or `billing_pending`, explain the wait.
+     Share the approval link when available. Never approve or resubmit.
+     Continue only independent, eligible free steps. Read `get_brain_setup`
+     again after progress or a reported decision.
+3. Work through required steps in order, using only their listed tools.
+   For an error, follow an allowed `retry` once. If it fails, explain `fix`.
+   Before any paid call, including a retry, explain its `ceiling_credits`
+   and wait for an explicit yes. An approval in Wispu is a separate decision.
+4. Offer optional style last if applicable. Read `get_brain_setup` again,
+   explain who can finish what remains and offer a first `/wispu:draft`.

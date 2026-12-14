@@ -90,3 +90,11 @@ members keep theirs. A metric whose source is not connected shows nothing.
   `update_table_column_widths(table, widths)` replaces one table's widths.
   An empty `widths` puts the table back on its automatic layout. Other
   tables and other members keep theirs.
+
+## Personal email notices
+
+Read `get_inbox_mail_notices` for the connected person's preference across
+Brands. It controls emails about new messages in assigned conversations.
+Only on explicit request, call `set_inbox_mail_notices(enabled)` with
+`true` or `false` and confirm the returned `enabled` value. This changes
+the person's own preference, never a teammate's or a Brand setting.
