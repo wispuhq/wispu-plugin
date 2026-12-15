@@ -9144,6 +9144,29 @@
           ],
           "description": "An https page the instruction comes from, or null."
         },
+        "guide_hash": {
+          "description": "Required for external changes to content_md, even drafts. First read get_context_element_guide and follow the current brief. Sources have no template.",
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "guide_element_type": {
+          "description": "For an untyped legacy fundamental, select the matching template. Cannot override a stored type.",
+          "type": "string",
+          "enum": [
+            "brand_identity",
+            "target_audience",
+            "value_proposition",
+            "brand_manifiesto",
+            "emotional_triggers",
+            "common_language",
+            "content_rules",
+            "offer",
+            "content_pillar",
+            "lead_magnet",
+            "customer_segment",
+            "brand_voice"
+          ]
+        },
         "note": {
           "description": "Why the change is asked, shown to the person who approves it.",
           "type": "string",
