@@ -18,3 +18,5 @@ jobs:
           node-version: 22
       - name: Check tool names, arguments and internal terms
         run: node scripts/check-tool-names.mjs
+      - name: Check setup and both distribution contracts
+        run: node --test scripts/*.test.mjs

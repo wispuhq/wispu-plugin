@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "wispu": {
+      "type": "streamable-http",
+      "url": "https://wispu.app/api/mcp/openai"
+    }
+  }
+}

@@ -5,6 +5,11 @@ argument-hint: "[Brand or focus]"
 
 # Plan the week
 
+Use `describe` to check each operation, then `read` or `write` with `name`
+and `arguments`.
+
+Start with `list_brands` through `read`.
+
 Follow the rules of the wispu skill (Brand, ids, approvals, customer text).
 Focus from the person, if any: $ARGUMENTS
 

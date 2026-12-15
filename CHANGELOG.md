@@ -4,6 +4,15 @@ All notable changes to the Wispu plugin. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [semantic versioning](https://semver.org).
 
+## [3.0.0] - Unreleased
+
+### Changed
+
+- Uses Wispu MCP 2.0. Refresh the tools on your existing connection or reconnect.
+- Separates reading and making changes. Context review now requires explicit confirmation.
+- Adds a separate review package for ChatGPT and Codex with 16 named actions.
+  Its only changes are saving an idea and recording a completed review.
+
 ## [2.5.0] - 2026-12-13
 
 ### Added

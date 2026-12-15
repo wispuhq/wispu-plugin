@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wispu",
+  "version": "3.0.0",
+  "description": "Review your Wispu Brand context, save content ideas and check your publishing calendar and results.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Wispu",
+        "shortDescription": "Plan content with your Wispu Brand",
+        "longDescription": "Review your Brand context, browse drafts, preview posts and check results. Save an idea on request or record that you finished reviewing the context.",
+        "developerName": "Wispu",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://wispu.app",
+        "privacyPolicyURL": "https://wispu.app/legal/privacy",
+        "termsOfServiceURL": "https://wispu.app/legal/terms",
+        "defaultPrompt": [
+          "Show me this week’s posts in Wispu.",
+          "What is left to review in my Wispu Brand context?",
+          "Save this idea in Wispu."
+        ]
+      }
+    }
+  }
+}

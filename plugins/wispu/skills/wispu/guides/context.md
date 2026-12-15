@@ -54,10 +54,16 @@ Quote what the tools return. Do not add facts.
 - `create_context_element(group, title, content_md, status, source_url, element_type, note)`
   saves a new element. Use `status` draft unless the person wants it used
   now: only ready elements go into what Wispu writes.
-- `update_context_element(element_id, expected_revision, title, content_md, status, note)`,
+- `update_context_element(element_id, expected_revision, title, content_md, status, note, guide_hash, guide_element_type)`,
   `archive_context_element(element_id, expected_revision, note)` and
   `restore_context_element(element_id, expected_revision, version_revision, note)`
   change one. Change one element per request and say why in `note`.
+
+For each rewrite, including drafts, read `get_context_element` and the current
+Brand guide with `get_context_element_guide` first. Follow the whole template.
+Include `guide_hash` in `update_context_element` and supply `guide_element_type`
+when a foundation has no type. Sources have no template. If the guide changed,
+read it again and revise. Never create a duplicate to bypass a refused edit.
 
 ## Knowledge
 

@@ -825,7 +825,8 @@
         "idempotency_key"
       ],
       "additionalProperties": false
-    }
+    },
+    "directory": true
   },
   {
     "name": "create_context_element",
@@ -927,6 +928,11 @@
               "type": "null"
             }
           ]
+        },
+        "guide_hash": {
+          "description": "For onboarding, pass the current guide_hash from get_context_element_guide to validate the draft against the same published brief.",
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
         },
         "note": {
           "description": "Why you create it, for the activity log.",
@@ -1988,7 +1994,8 @@
         "approval_id"
       ],
       "additionalProperties": false
-    }
+    },
+    "directory": true
   },
   {
     "name": "get_brain_setup",
@@ -2026,7 +2033,8 @@
         "brand"
       ],
       "additionalProperties": false
-    }
+    },
+    "directory": true
   },
   {
     "name": "get_brand",
@@ -2158,7 +2166,8 @@
       "required": [
         "brand"
       ]
-    }
+    },
+    "directory": true
   },
   {
     "name": "get_content_analysis",
@@ -2337,7 +2346,8 @@
         "element_id"
       ],
       "additionalProperties": false
-    }
+    },
+    "directory": true
   },
   {
     "name": "get_context_element_guide",
@@ -2689,7 +2699,8 @@
         "work_id"
       ],
       "additionalProperties": false
-    }
+    },
+    "directory": true
   },
   {
     "name": "get_element_provenance",
@@ -4169,7 +4180,8 @@
         "brand"
       ],
       "additionalProperties": false
-    }
+    },
+    "directory": true
   },
   {
     "name": "list_brain_generations",
@@ -4280,7 +4292,8 @@
         }
       },
       "additionalProperties": false
-    }
+    },
+    "directory": true
   },
   {
     "name": "list_content_idea_options",
@@ -4468,7 +4481,8 @@
         "brand"
       ],
       "additionalProperties": false
-    }
+    },
+    "directory": true
   },
   {
     "name": "list_context_ai_tasks",
@@ -4575,7 +4589,8 @@
         "brand"
       ],
       "additionalProperties": false
-    }
+    },
+    "directory": true
   },
   {
     "name": "list_editorial_assignment_results",
@@ -5089,7 +5104,8 @@
         "work_id"
       ],
       "additionalProperties": false
-    }
+    },
+    "directory": true
   },
   {
     "name": "list_editorial_work",
@@ -5181,7 +5197,8 @@
         "brand"
       ],
       "additionalProperties": false
-    }
+    },
+    "directory": true
   },
   {
     "name": "list_editorial_work_versions",
@@ -5491,7 +5508,8 @@
       "required": [
         "brand"
       ]
-    }
+    },
+    "directory": true
   },
   {
     "name": "list_publication_destinations",
@@ -5580,7 +5598,8 @@
         "to"
       ],
       "additionalProperties": false
-    }
+    },
+    "directory": true
   },
   {
     "name": "list_social_analytics_accounts",
@@ -5925,6 +5944,11 @@
           "maxLength": 100,
           "description": "The Brand code from list_brands."
         },
+        "review_confirmed": {
+          "type": "boolean",
+          "const": true,
+          "description": "Only pass true after the person explicitly confirms they reviewed all context elements."
+        },
         "idempotency_key": {
           "type": "string",
           "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
@@ -5932,10 +5956,12 @@
         }
       },
       "required": [
-        "brand"
+        "brand",
+        "review_confirmed"
       ],
       "additionalProperties": false
-    }
+    },
+    "directory": true
   },
   {
     "name": "move_brand_to_folder",
@@ -6310,7 +6336,8 @@
         "variation_id"
       ],
       "additionalProperties": false
-    }
+    },
+    "directory": true
   },
   {
     "name": "publish_strategy_draft",
@@ -9138,6 +9165,29 @@
             }
           ],
           "description": "An https page the instruction comes from, or null."
+        },
+        "guide_hash": {
+          "description": "Required for external changes to content_md, even drafts. First read get_context_element_guide and follow the current brief. Sources have no template.",
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "guide_element_type": {
+          "description": "For an untyped legacy fundamental, select the matching template. Cannot override a stored type.",
+          "type": "string",
+          "enum": [
+            "brand_identity",
+            "target_audience",
+            "value_proposition",
+            "brand_manifiesto",
+            "emotional_triggers",
+            "common_language",
+            "content_rules",
+            "offer",
+            "content_pillar",
+            "lead_magnet",
+            "customer_segment",
+            "brand_voice"
+          ]
         },
         "note": {
           "description": "Why the change is asked, shown to the person who approves it.",

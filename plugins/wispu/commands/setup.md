@@ -5,6 +5,11 @@ argument-hint: "[Brand]"
 
 # Set up the Brain
 
+Use `describe` to check each operation, then `read` or `write` with `name`
+and `arguments`.
+
+Start with `list_brands` through `read`.
+
 Follow the rules of the wispu skill. Use its Brain setup guide for the
 details of each step.
 Which Brand: $ARGUMENTS
@@ -21,7 +26,7 @@ Which Brand: $ARGUMENTS
      even if another request is pending. With write access, mark only the
      drafts the person accepts. If none are accepted, use
      `mark_context_reviewed` only with write access and after
-     explicit confirmation that they reviewed everything. Never infer consent.
+     explicit confirmation that they reviewed everything. Pass `review_confirmed` as true to `mark_context_reviewed` only then. Never infer consent.
    - For `approval_pending`, `running` or `billing_pending`, explain the wait.
      Share the approval link when available. Never approve or resubmit.
      Continue only independent, eligible free steps. Read `get_brain_setup`
