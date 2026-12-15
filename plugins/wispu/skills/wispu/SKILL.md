@@ -9,6 +9,18 @@ Wispu holds a Brand's Context, ideas, Editor pieces, Brand Kit, calendar
 and results. This skill reads the conversation, offers the next
 useful moves and runs the one the person picks.
 
+## Connection
+
+This skill and its guides name operations. Run them through Wispu MCP 2.0.
+Use `learn` for a workflow, `search` to find allowed operations and `describe`
+to check each operation's schema, effect and approval rules. Call `read` for
+queries or `write` for requested changes with `name` and `arguments`.
+Start with `read` using `{"name":"list_brands","arguments":{}}`.
+Put the selected Brand code and any required idempotency key inside arguments.
+Only the four screens below have separate named tools. When access is missing,
+explain the limitation. Never retry an uncertain write. A read-only connection
+omits `write`. Refresh if the client still shows the old expanded catalog.
+
 ## 1. Read the conversation and offer actions
 
 Look at what the person brought:
@@ -33,7 +45,7 @@ flow is long.
 ## 2. Module guides
 
 Read a guide only when the action needs it. Each one lists that module's
-tools and how to use them.
+operations and how to use them.
 
 - [Context](guides/context.md): Brand documents, Context elements, Knowledge,
   the Brain.

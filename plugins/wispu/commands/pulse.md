@@ -5,6 +5,11 @@ argument-hint: "[period, e.g. last 30 days]"
 
 # Pulse
 
+Use `describe` to check each operation, then `read` or `write` with `name`
+and `arguments`.
+
+Start with `list_brands` through `read`.
+
 Follow the rules of the wispu skill. Use its Metrics guide for tool details.
 Period: $ARGUMENTS (default: the last 30 days, against the 30 before).
 

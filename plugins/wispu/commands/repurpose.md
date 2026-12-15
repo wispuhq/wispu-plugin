@@ -5,6 +5,11 @@ argument-hint: "[piece and target formats]"
 
 # Repurpose
 
+Use `describe` to check each operation, then `read` or `write` with `name`
+and `arguments`.
+
+Start with `list_brands` through `read`.
+
 Follow the rules of the wispu skill. Use its Editor guide for tool details.
 What to repurpose: $ARGUMENTS
 

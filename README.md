@@ -33,8 +33,27 @@ posts. It publishes or spends credits only when you ask.
 In clients that show MCP Apps, Wispu draws four screens itself: the week
 calendar, post metrics, the post preview and the approval card.
 
-Every flow starts with `list_brands` and passes the Brand's code as `brand`
-to the other tools.
+## How the connection works
+
+Version 3 requires Wispu MCP 2.0. Refresh your tools or reconnect if you see an older list.
+Ask `learn` for a workflow, `search` for operations, then `describe` for a schema.
+Use `read` for queries and `write` for requested changes. Both take an operation
+name and its arguments. To start, call `read` with `{"name":"list_brands","arguments":{}}`.
+Use the selected Brand's code in subsequent arguments. The four screens also have named tools.
+
+[The ChatGPT and Codex package](plugins/wispu-openai/) is prepared for review.
+It uses a separate connection with 16 actions. It can save an idea or record
+a completed review. It cannot publish, spend credits or decide approvals.
+
+To build the ChatGPT and Codex review ZIP, run the following from the repository
+root. Choose a new output filename. The portable source follows Agent Plugins
+1.0. The [OpenAI submission format](https://developers.openai.com/plugins/build/plugins)
+adds OAuth discovery settings to the remote server entry at packaging time.
+
+```sh
+node --test scripts/*.test.mjs
+node scripts/openai-package.mjs wispu-openai-3.0.0.zip
+```
 
 ## Install
 

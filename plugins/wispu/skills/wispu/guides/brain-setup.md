@@ -52,6 +52,9 @@ The table below applies only with write access and the listed tool available.
 | No accepted drafts and explicit confirmation of full review | `mark_context_reviewed` |
 | No accepted drafts and no full review confirmation | None |
 
+Pass `review_confirmed` as true to `mark_context_reviewed` only when the person
+explicitly confirms the complete review. Stop if the review is partial.
+
 Use the current revision and set `status` to ready only for the accepted
 elements. Leave other drafts unchanged. If a draft fails validation, show
 the issue and ask. Recording a full review makes no draft ready. If a
