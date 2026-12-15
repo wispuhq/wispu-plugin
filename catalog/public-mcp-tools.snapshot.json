@@ -928,6 +928,11 @@
             }
           ]
         },
+        "guide_hash": {
+          "description": "For onboarding, pass the current guide_hash from get_context_element_guide to validate the draft against the same published brief.",
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
         "note": {
           "description": "Why you create it, for the activity log.",
           "type": "string",
