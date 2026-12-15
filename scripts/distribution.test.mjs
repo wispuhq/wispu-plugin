@@ -128,7 +128,7 @@ test("both distributions ship the official square icon and privacy link", () => 
   assert.equal(json(direct + ".claude-plugin/plugin.json").privacyPolicyUrl, ui.privacyPolicyURL);
 });
 
-test("review scenarios cover the 16 named actions and no extra permission", () => {
+test("review scenarios require only the isolated read-only fixture", () => {
   const ext = JSON.parse(files["plugin.json"]).extensions["com.openai"];
   const { positive, negative } = ext.review.test_cases;
   assert.equal(positive.length, 5);
@@ -138,9 +138,13 @@ test("review scenarios cover the 16 named actions and no extra permission", () =
   assert.ok(cases.every(c => c.description && c.prompt));
   assert.ok(positive.every(c => c.expected_behavior && c.tools_triggered));
   const tools = positive.flatMap(c => c.tools_triggered.split(", "));
-  assert.deepEqual([...new Set(tools)].sort(), selected.map(a => a.name).sort());
+  const reads = selected.filter(a => a.annotations.readOnlyHint).map(a => a.name);
+  assert.deepEqual([...new Set(tools)].sort(), reads.filter(n => n !== "get_approval").sort());
   assert.ok(negative.every(c => !c.tools_triggered));
-  assert.match(positive[0].expected_behavior, /Pause.*Only after.*review_confirmed true/);
+  assert.match(positive[0].expected_behavior, /Leave the review unchanged/);
+  assert.match(positive[1].expected_behavior, /How to choose a glaze/);
+  assert.match(positive[4].expected_behavior, /empty queue/);
+  assert.doesNotMatch(JSON.stringify(cases), /Autumn collection|create_content_idea|mark_context_reviewed/);
   assert.equal(ext.review.commerce, false);
   assert.ok(ext.publication.release_notes);
 });
@@ -157,4 +161,12 @@ test("both skills explain options, clarify only what is missing and keep help re
   assert.match(help, /do not run the examples, make changes or start paid work/);
   assert.match(help, /safe alternative/);
   assert.match(help, /Never treat an example/);
+});
+
+test("extended fixtures still cover all 16 named operations including both writes", () => {
+  const extended = json("scripts/extended-review-cases.json");
+  const tools = extended.flatMap(c => c.tools_triggered.split(", "));
+  assert.deepEqual([...new Set(tools)].sort(), selected.map(a => a.name).sort());
+  assert.match(extended[0].expected_behavior, /Pause.*Only after.*review_confirmed true/);
+  assert.ok(!files["scripts/extended-review-cases.json"]);
 });
