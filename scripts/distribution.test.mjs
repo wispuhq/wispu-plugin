@@ -144,3 +144,17 @@ test("review scenarios cover the 16 named actions and no extra permission", () =
   assert.equal(ext.review.commerce, false);
   assert.ok(ext.publication.release_notes);
 });
+
+test("both skills explain options, clarify only what is missing and keep help read-only", () => {
+  const intro = skill => skill.split("## Help the person choose")[1]?.split("## Use ")[0];
+  const help = intro(named);
+  assert.equal(help, intro(read(direct + "skills/wispu/SKILL.md")));
+  assert.match(help, /clear, start the task/);
+  assert.match(help, /one focused question/);
+  assert.match(help, /two relevant examples in the person's language/);
+  assert.match(help, /current permissions/);
+  assert.match(help, /ask just for that detail/);
+  assert.match(help, /do not run the examples, make changes or start paid work/);
+  assert.match(help, /safe alternative/);
+  assert.match(help, /Never treat an example/);
+});
