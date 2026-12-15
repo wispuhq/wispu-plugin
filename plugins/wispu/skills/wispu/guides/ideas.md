@@ -32,4 +32,4 @@ no work.
 
 - Titles name the subject ("Why studios lose clients to referrals"), not an
   instruction ("Write a post about referrals").
-- To write an idea, move to the [Editor](editor.md) or `/wispu:draft`.
+- To write an idea, move to the [Editor](editor.md) or the [draft workflow](../workflows/draft.md).

@@ -20,3 +20,14 @@ jobs:
         run: node scripts/check-tool-names.mjs
       - name: Check setup and both distribution contracts
         run: node --test scripts/*.test.mjs
+      - name: Check Claude marketplace and directory profile
+        run: |
+          npm install --prefix "$RUNNER_TEMP/plugins" --no-audit --no-fund --ignore-scripts @anthropic-ai/claude-code@2.1.347 ajv@8.20.0
+          node "$RUNNER_TEMP/plugins/node_modules/@anthropic-ai/claude-code/install.cjs"
+          "$RUNNER_TEMP/plugins/node_modules/.bin/claude" plugin validate --strict .claude-plugin/marketplace.json
+          "$RUNNER_TEMP/plugins/node_modules/.bin/claude" plugin validate --profile directory --strict plugins/wispu
+      - name: Check portable schemas and build the OpenAI review archive
+        run: |
+          NODE_PATH="$RUNNER_TEMP/plugins/node_modules" node scripts/validate-directory.cjs
+          node scripts/openai-package.mjs "$RUNNER_TEMP/wispu-openai.zip"
+          unzip -t "$RUNNER_TEMP/wispu-openai.zip"

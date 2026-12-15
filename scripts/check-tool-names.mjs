@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks that the README, the skill, its guides and the commands only name
+// Checks that the README, the skill, its guides and workflows only name
 // tools and arguments that exist on Wispu's public MCP profile, that every
 // public tool is named in at least one module guide, and that retired or
 // non-public names stay out of customer-facing text. No dependencies: run
@@ -80,7 +80,6 @@ const guideFiles = walk(guidesDir).filter((path) => path.endsWith(".md"));
 const docFiles = [
   join(root, "README.md"),
   ...walk(join(root, "plugins", "wispu", "skills")).filter((path) => path.endsWith(".md")),
-  ...walk(join(root, "plugins", "wispu", "commands")).filter((path) => path.endsWith(".md")),
 ];
 const manifestFiles = [
   join(root, ".claude-plugin", "marketplace.json"),

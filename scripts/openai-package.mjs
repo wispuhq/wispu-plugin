@@ -1,10 +1,10 @@
-// Emit only the three files reviewed for the directory. The portable MCP
+// Emit only the four files reviewed for the directory. The portable MCP
 // schema forbids extra fields on streamable-http servers. OpenAI's directory
 // needs an explicit OAuth extension when submitting a remote server.
 // https://developers.openai.com/plugins/build/plugins
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -32,6 +32,7 @@ export function reviewFiles() {
   return {
     "plugin.json": source("plugin.json"),
     "mcp.json": JSON.stringify(config, null, 2) + "\n",
+    "assets/icon.png": readFileSync(new URL("assets/icon.png", root)),
     "skills/wispu/SKILL.md": source("skills/wispu/SKILL.md"),
   };
 }
@@ -41,11 +42,16 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (!output?.endsWith(".zip")) throw Error("Supply a new .zip path");
   const files = reviewFiles();
   const dir = mkdtempSync(join(tmpdir(), "wispu-review-"));
-  mkdirSync(join(dir, "skills/wispu"), { recursive: true });
-  for (const [name, body] of Object.entries(files))
-    writeFileSync(join(dir, name), body);
-  const zip = execFileSync("zip", ["-X", "-q", "-", ...Object.keys(files)], {
-    cwd: dir,
-  });
-  writeFileSync(output, zip, { flag: "wx" });
+  try {
+    mkdirSync(join(dir, "skills/wispu"), { recursive: true });
+    mkdirSync(join(dir, "assets"));
+    for (const [name, body] of Object.entries(files))
+      writeFileSync(join(dir, name), body);
+    const zip = execFileSync("zip", ["-X", "-q", "-", ...Object.keys(files)], {
+      cwd: dir,
+    });
+    writeFileSync(output, zip, { flag: "wx" });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }

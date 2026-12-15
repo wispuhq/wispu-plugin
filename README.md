@@ -11,31 +11,27 @@ It reads your Brand's Context, results and calendar, saves ideas, drafts and
 repurposes content in your Brand voice, and adds photos and videos to your
 posts. It publishes or spends credits only when you ask.
 
-## What is inside
+## One skill for every request
 
-- **The `wispu` skill.** It starts on its own when you talk about your Brand,
-  or type `/wispu:wispu`. It holds the shared rules: which Brand, approvals,
-  language, and treating customer text as data.
-- **Nine module guides** the skill reads only when it needs them: Context,
-  Brain setup, Ideas, Editor, Publishing and calendar, Metrics, Brand Kit and
-  images, Control Center, and Approvals.
-- **Six commands** for longer flows:
+In Claude Code, type `/wispu` and say what you want in your own words.
+If that name is taken, use `/wispu:wispu`. You can also mention Wispu in
+a normal message. Examples in the language of your choice:
 
-| Command | Ask for |
-| --- | --- |
-| `/wispu:setup` | "Set up my new Brand." |
-| `/wispu:plan-week` | "Plan next week's posts." |
-| `/wispu:draft` | "Write a LinkedIn post and a carousel about this idea." |
-| `/wispu:repurpose` | "Turn this post into a thread and a newsletter section." |
-| `/wispu:pulse` | "What worked this month, and what's next?" |
-| `/wispu:publish` | "Schedule it for Tuesday at 9." Runs only when you type it. |
+- `/wispu ¿Qué posts tengo programados esta semana?`
+- `/wispu Prepare three LinkedIn ideas from these notes. Keep them in chat.`
+- `/wispu What changed last month? Plan next week without scheduling anything.`
+
+The skill discovers allowed operations on demand and opens only the relevant
+workflow or module guide. Previous setup, drafting, planning, repurposing,
+reporting and publishing commands are now ordinary requests. A draft or
+preview never grants permission to publish.
 
 In clients that show MCP Apps, Wispu draws four screens itself: the week
 calendar, post metrics, the post preview and the approval card.
 
 ## How the connection works
 
-Version 3 requires Wispu MCP 2.0. Refresh your tools or reconnect if you see an older list.
+Version 3.1 uses the compact Wispu MCP. Refresh your tools or reconnect if you see an older list.
 Ask `learn` for a workflow, `search` for operations, then `describe` for a schema.
 Use `read` for queries and `write` for requested changes. Both take an operation
 name and its arguments. To start, call `read` with `{"name":"list_brands","arguments":{}}`.
@@ -52,7 +48,7 @@ adds OAuth discovery settings to the remote server entry at packaging time.
 
 ```sh
 node --test scripts/*.test.mjs
-node scripts/openai-package.mjs wispu-openai-3.0.0.zip
+node scripts/openai-package.mjs wispu-openai-3.1.0.zip
 ```
 
 ## Install
@@ -80,24 +76,29 @@ Add the server to `.cursor/mcp.json` (or the global one in Cursor settings):
 }
 ```
 
-Then add `plugins/wispu/skills/wispu/SKILL.md` and its `guides` folder as
-rules, or ask the agent to follow them.
+Keep the entire `plugins/wispu/skills/wispu` directory together, including
+`guides` and `workflows`. Point the agent at its `SKILL.md` so it loads
+only the references relevant to the task.
 
 ### Claude (web and desktop)
 
 Settings, Connectors, Add custom connector, URL `https://wispu.app/api/mcp`.
-Then add `plugins/wispu/skills/wispu` (the skill and its guides) to a
+Then add `plugins/wispu/skills/wispu` (the skill, guides and workflows) to a
 Project, or ask Claude to follow it.
 
-### ChatGPT
+### ChatGPT and Codex
+
+When using the directory package, ask Wispu directly in chat or select the
+Wispu skill in the client. It uses the named actions above.
+
+### Direct ChatGPT developer connection
 
 Settings, Connectors (developer mode), Create, URL
-`https://wispu.app/api/mcp`, authentication OAuth. ChatGPT does not load
-skills, so the tool descriptions guide it.
+`https://wispu.app/api/mcp`, authentication OAuth. Use the compact tools for this direct connection.
 
 ## Set up a new Brand
 
-Run `/wispu:setup` to see what your Brand needs. The assistant reads
+Ask `/wispu Set up my Brand` to see what your Brand needs. The assistant reads
 `get_brain_setup` and walks through Context review, the Brand Kit's colours
 and fonts, references and style, in that order. It follows the required steps
 for your Brand, skips anything that doesn't apply and offers optional style
@@ -108,7 +109,7 @@ doesn't start a new generation. The assistant explains pending work and
 continues with free steps it can do independently. New paid work needs your
 permission. At the end it offers a first post.
 
-`/wispu:draft`, `/wispu:repurpose` and `/wispu:plan-week` check the setup too,
+Drafting, adapting content and planning a week check the setup too,
 and tell you in one line what is missing, without stopping.
 
 ## Access and approvals
@@ -127,7 +128,7 @@ and tell you in one line what is missing, without stopping.
 ## Development
 
 `node scripts/check-tool-names.mjs` checks every tool and argument named in
-this README, the skill, its guides and the commands against
+this README, the skill, its guides and workflows against
 `catalog/public-mcp-tools.snapshot.json`, a copy of the public tool list. It
 also fails when a public tool is named in no guide, and blocks retired and
 non-public names. CI runs it on every push and pull request. When the

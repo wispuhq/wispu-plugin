@@ -1,7 +1,7 @@
 # Contributing
 
 Thanks for helping improve the Wispu plugin. This repository holds the
-`wispu` skill, its module guides, the commands and a copy of the public tool
+`wispu` skill, its module guides, the on-demand workflows and a copy of the public tool
 catalog. The tools themselves run in Wispu; this repository only teaches an
 assistant how to use them.
 

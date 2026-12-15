@@ -1,7 +1,7 @@
 {
   "name": "wispu",
   "displayName": "Wispu",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Run your Wispu Brand from Claude: plan the week, save ideas, draft and repurpose content in your Brand voice, keep your Brand Kit and goals up to date, read results, and publish when you say so.",
   "author": {
     "name": "Wispu",
@@ -17,5 +17,6 @@
     "social media",
     "brand",
     "mcp"
-  ]
+  ],
+  "privacyPolicyUrl": "https://wispu.app/legal/privacy"
 }

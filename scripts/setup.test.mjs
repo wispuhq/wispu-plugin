@@ -4,7 +4,7 @@ import test from "node:test";
 
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
 const guide = read("plugins/wispu/skills/wispu/guides/brain-setup.md");
-const command = read("plugins/wispu/commands/setup.md");
+const workflow = read("plugins/wispu/skills/wispu/workflows/setup.md");
 const readme = read("README.md").split("## Set up a new Brand")[1].split("## ")[0];
 const rows = new Map(guide.split("\n").filter(line => line.startsWith("| "))
   .map(line => line.split("|").slice(1, 3).map(cell => cell.replaceAll("`", "").trim())));
@@ -14,7 +14,7 @@ test("setup describes the four returned steps and no separate logo or story step
   assert.match(readme, /required.*skip.*optional style.*last/s);
   assert.doesNotMatch(readme, /logo|story/i);
   assert.match(guide, /context_review.*look.*references.*style/s);
-  for (const text of [command, guide]) {
+  for (const text of [workflow, guide]) {
     assert.match(text, /never start or retry paid work/i);
     assert.match(text, /never approve/i);
     assert.match(text, /read-only access.*agent_can_finish.*fix.*url/is);

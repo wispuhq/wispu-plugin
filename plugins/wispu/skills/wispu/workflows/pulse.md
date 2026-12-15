@@ -1,17 +1,7 @@
----
-description: Review what worked for a Wispu Brand over a period and propose what to do next.
-argument-hint: "[period, e.g. last 30 days]"
----
-
 # Pulse
 
-Use `describe` to check each operation, then `read` or `write` with `name`
-and `arguments`.
-
-Start with `list_brands` through `read`.
-
-Follow the rules of the wispu skill. Use its Metrics guide for tool details.
-Period: $ARGUMENTS (default: the last 30 days, against the 30 before).
+Use the main skill's safety rules. Check unfamiliar operations with `describe`.
+Default to the last 30 days compared with the prior 30.
 
 1. `get_report_insights(from, to)` for the written summary per goal.
 2. `get_social_brand_report(from, to, kind)` for totals with their coverage,
@@ -23,7 +13,7 @@ Period: $ARGUMENTS (default: the last 30 days, against the 30 before).
 4. Report: two or three sentences on what moved and why the evidence
    suggests it, each claim tied to a post. Say when the sample is small.
 5. Propose what's next: repeat a winning angle with a new hook, drop what
-   did not work, and offer `/wispu:plan-week` or `/wispu:draft`.
+   did not work, and offer a weekly plan or a draft.
 
 Reads spend nothing. Do not request new captures or analyses unless the
 person asks.

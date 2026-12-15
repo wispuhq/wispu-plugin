@@ -4,6 +4,14 @@ All notable changes to the Wispu plugin. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [semantic versioning](https://semver.org).
 
+## [3.1.0] - Unreleased
+
+- Start with `/wispu` and a request. The six separate commands moved into
+  the skill as on-demand workflows. Keep publication preview and confirmation.
+- Mark untrusted material as data, refresh stale catalogs and verify uncertain
+  changes before continuing. Keep the directory's 16-action limit.
+- Include the Wispu icon, privacy policy and directory checks.
+
 ## [3.0.0] - 2026-12-15
 
 ### Changed

@@ -2,7 +2,7 @@
 
 The Brain is a Brand's setup: what it knows, its story and its look. Every piece Wispu writes or designs reads from it, so set it up
 before you write or design for a new Brand. The person can start it with
-`/wispu:setup`, or in Wispu with "Do it with your AI".
+`/wispu Set up my Brand`, or in Wispu with "Do it with your AI".
 
 ## Read the procedure
 

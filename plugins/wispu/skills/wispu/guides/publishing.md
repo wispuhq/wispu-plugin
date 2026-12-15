@@ -2,8 +2,7 @@
 
 A post goes out from one format of an Editor piece to one or more connected
 accounts. Publish or schedule only when the person asks for it in this
-conversation, after they saw the preview. `/wispu:publish` runs the whole
-flow.
+conversation, after they saw the preview. Follow the [publishing workflow](../workflows/publish.md).
 
 ## Calendar
 

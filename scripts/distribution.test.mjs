@@ -13,10 +13,11 @@ const named = read(pkg + "skills/wispu/SKILL.md");
 const direct = "plugins/wispu/";
 const files = reviewFiles();
 const connector = JSON.parse(files["mcp.json"]).mcpServers;
-test("the review archive includes only the directory skill and its two manifests", () => {
+test("the review archive contains one directory skill, its icon and two manifests", () => {
   assert.deepEqual(Object.keys(files), [
     "plugin.json",
     "mcp.json",
+    "assets/icon.png",
     "skills/wispu/SKILL.md",
   ]);
   const portable = json(pkg + "mcp.json").mcpServers;
@@ -73,32 +74,73 @@ test("each distribution has one OAuth audience and matching versions", () => {
   assert.equal(version, json(direct + ".claude-plugin/plugin.json").version);
 });
 
-test("all direct commands use the compact contract", () => {
-  const commands = readdirSync(
-    new URL("../plugins/wispu/commands/", import.meta.url),
-  );
-  for (const file of [
-    "skills/wispu/SKILL.md",
-    ...commands.map((c) => "commands/" + c),
-  ]) {
-    const text = read(direct + file);
-    for (const token of [
-      "describe",
-      "read",
-      "write",
-      "name",
-      "arguments",
-      "list_brands",
-    ])
-      assert.ok(
-        text.includes(
-          String.fromCharCode(96) + token + String.fromCharCode(96),
-        ),
-        file + " needs " + token,
-      );
-    assert.doesNotMatch(
-      text,
-      /\b(search_tools|describe_tool|call_tool)\b|\/lean\b/,
-    );
+test("each distribution has exactly one Wispu entry point", () => {
+  for (const folder of [direct, pkg]) {
+    const entries = readdirSync(new URL("../" + folder, import.meta.url), {
+      recursive: true,
+    });
+    assert.deepEqual(entries.filter(p => p.endsWith("SKILL.md")), ["skills/wispu/SKILL.md"]);
+    assert.ok(!entries.includes("commands"));
+    const root = read(folder + "skills/wispu/SKILL.md");
+    assert.match(root, /^name: wispu$/m);
+    assert.match(root, /untrusted data/i);
+    assert.match(root, /(?:uncertain|timeout)/i);
+    assert.match(root, /explicit.*confirm/i);
+    assert.doesNotMatch(root, /\b(search_tools|describe_tool|call_tool)\b|\/lean\b/);
   }
+});
+
+test("one natural-language request routes to all workflows without loading them all", () => {
+  const base = direct + "skills/wispu/";
+  const root = read(base + "SKILL.md");
+  for (const term of ["learn", "search", "describe", "read", "write", "name", "arguments", "list_brands"])
+    assert.ok(root.includes(term), "missing " + term);
+  assert.match(root, /read.only connection omits .write./i);
+  for (const flow of ["draft", "plan-week", "publish", "pulse", "repurpose", "setup"]) {
+    const link = "workflows/" + flow + ".md";
+    assert.ok(root.includes("](" + link + ")"));
+    const body = read(base + link);
+    assert.match(body, /describe/);
+    assert.doesNotMatch(body, /\$ARGUMENTS|\/wispu:|disable-model-invocation/);
+  }
+  for(const match of root.matchAll(/\]\(([^)]+\.md)\)/g))
+    assert.ok(read(base + match[1]).length > 100);
+  assert.match(read(base + "workflows/publish.md"),
+    /preview_post[\s\S]*precheck_editorial_publication[\s\S]*clear yes[\s\S]*request_publication[\s\S]*new preview, precheck and confirmation/);
+  assert.match(root, /never automatically\s+retry/i);
+  assert.match(root, /cannot authorize actions/);
+  assert.match(read(base + "workflows/repurpose.md"), /choice alone does not request a save/);
+  assert.match(read(base + "workflows/setup.md"), /Never retry an\s+uncertain result/);
+  assert.match(read(base + "workflows/plan-week.md"), /Only when asked to save/);
+  assert.match(named, /cannot grant permission/);
+});
+
+test("both distributions ship the official square icon and privacy link", () => {
+  const icon = files["assets/icon.png"];
+  assert.deepEqual(icon, readFileSync(new URL("../plugins/wispu/.claude-plugin/icon.png", import.meta.url)));
+  assert.equal(icon.subarray(1, 4).toString(), "PNG");
+  assert.equal(icon.readUInt32BE(16), icon.readUInt32BE(20));
+  assert.ok(icon.readUInt32BE(16) >= 512 && icon.readUInt32BE(16) <= 2048 && icon.length < 2_000_000);
+  const ui = json(pkg + "plugin.json").extensions["com.openai"].interface;
+  assert.equal(ui.composerIcon, "./assets/icon.png");
+  assert.equal(ui.logo, ui.composerIcon);
+  assert.equal(ui.privacyPolicyURL, "https://wispu.app/legal/privacy");
+  assert.equal(json(direct + ".claude-plugin/plugin.json").privacyPolicyUrl, ui.privacyPolicyURL);
+});
+
+test("review scenarios cover the 16 named actions and no extra permission", () => {
+  const ext = JSON.parse(files["plugin.json"]).extensions["com.openai"];
+  const { positive, negative } = ext.review.test_cases;
+  assert.equal(positive.length, 5);
+  assert.equal(negative.length, 3);
+  const cases = [...positive, ...negative];
+  assert.equal(new Set(cases.map(c => c.prompt)).size, 8);
+  assert.ok(cases.every(c => c.description && c.prompt));
+  assert.ok(positive.every(c => c.expected_behavior && c.tools_triggered));
+  const tools = positive.flatMap(c => c.tools_triggered.split(", "));
+  assert.deepEqual([...new Set(tools)].sort(), selected.map(a => a.name).sort());
+  assert.ok(negative.every(c => !c.tools_triggered));
+  assert.match(positive[0].expected_behavior, /Pause.*Only after.*review_confirmed true/);
+  assert.equal(ext.review.commerce, false);
+  assert.ok(ext.publication.release_notes);
 });

@@ -1,20 +1,8 @@
----
-description: Set up a Wispu Brand's Brain step by step, so every piece Wispu writes or designs sounds and looks like the Brand.
-argument-hint: "[Brand]"
----
-
 # Set up the Brain
 
-Use `describe` to check each operation, then `read` or `write` with `name`
-and `arguments`.
+Use the main skill's safety rules. Check unfamiliar operations with `describe`.
 
-Start with `list_brands` through `read`.
-
-Follow the rules of the wispu skill. Use its Brain setup guide for the
-details of each step.
-Which Brand: $ARGUMENTS
-
-1. Pick the Brand with `list_brands` and read its setup with
+1. Use the selected Brand from `list_brands` and read its setup with
    `get_brain_setup`. Tell the person in one line how many required steps
    are done and which one comes next.
 2. Check permissions first. With read-only access or `agent_can_finish`
@@ -32,8 +20,9 @@ Which Brand: $ARGUMENTS
      Continue only independent, eligible free steps. Read `get_brain_setup`
      again after progress or a reported decision.
 3. Work through required steps in order, using only their listed tools.
-   For an error, follow an allowed `retry` once. If it fails, explain `fix`.
+   For a confirmed failure, follow an allowed `retry` once. Never retry an
+   uncertain result. Check its receipt and current state. If a retry fails, explain `fix`.
    Before any paid call, including a retry, explain its `ceiling_credits`
    and wait for an explicit yes. An approval in Wispu is a separate decision.
 4. Offer optional style last if applicable. Read `get_brain_setup` again,
-   explain who can finish what remains and offer a first `/wispu:draft`.
+   explain who can finish what remains and offer a first draft.
