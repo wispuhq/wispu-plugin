@@ -18,8 +18,8 @@ queries or `write` for requested changes with `name` and `arguments`.
 Start with `read` using `{"name":"list_brands","arguments":{}}`.
 Put the selected Brand code and any required idempotency key inside arguments.
 Only the four screens below have separate named tools. When access is missing,
-explain the limitation. Never retry an uncertain write. Refresh the connection
-if the five core tools are missing.
+explain the limitation. Never retry an uncertain write. A read-only connection
+omits `write`. Refresh if the client still shows the old expanded catalog.
 
 ## 1. Read the conversation and offer actions
 
