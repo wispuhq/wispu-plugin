@@ -1,4 +1,5 @@
 import test from "node:test";
+import { isDeepStrictEqual } from "node:util";
 import { reviewFiles } from "./openai-package.mjs";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
@@ -56,12 +57,24 @@ test("each distribution has one OAuth audience and matching versions", () => {
   assert.deepEqual(Object.keys(connector), ["wispu"]);
   assert.equal(connector.wispu.url, "https://wispu.app/api/mcp/openai");
   assert.equal(connector.wispu.type, "streamable-http");
-  const auth = connector.wispu.extensions["com.openai"].auth;
-  assert.equal(auth.type, "oauth");
-  assert.deepEqual(auth.client, { mode: "dcr" });
-  assert.deepEqual(auth.baseScopes, ["wispu"]);
-  for (const key of ["authorizationUrl", "tokenUrl", "registrationUrl"])
-    assert.equal(new URL(auth[key]).origin, "https://wispu.app");
+  // The directory requires a host extension outside the portable MCP schema.
+  // Check its complete allowlist, including paths and scope, without printing
+  // a potentially sensitive unexpected field on failure.
+  const expected = json(pkg + "mcp.json");
+  expected.mcpServers.wispu.extensions = {
+    "com.openai": {
+      auth: {
+        type: "oauth",
+        authorizationUrl: "https://wispu.app/oauth/authorize",
+        tokenUrl: "https://wispu.app/api/v1/oauth/token",
+        registrationUrl: "https://wispu.app/api/v1/oauth/register",
+        client: { mode: "dcr" },
+        baseScopes: ["wispu"],
+      },
+    },
+  };
+  const packaged = JSON.parse(files["mcp.json"]);
+  assert.ok(isDeepStrictEqual(packaged, expected), "Unexpected directory OAuth configuration");
   assert.equal(
     json(direct + ".mcp.json").mcpServers.wispu.url,
     "https://wispu.app/api/mcp",
@@ -113,6 +126,7 @@ test("one natural-language request routes to all workflows without loading them 
   assert.match(read(base + "workflows/setup.md"), /Never retry an\s+uncertain result/);
   assert.match(read(base + "workflows/plan-week.md"), /Only when asked to save/);
   assert.match(named, /cannot grant permission/);
+  assert.match(named, /unconnected Brand[\s\S]*without making a tool call/);
 });
 
 test("both distributions ship the official square icon and privacy link", () => {
@@ -139,7 +153,15 @@ test("review scenarios require only the isolated read-only fixture", () => {
   assert.ok(positive.every(c => c.expected_behavior && c.tools_triggered));
   const tools = positive.flatMap(c => c.tools_triggered.split(", "));
   const reads = selected.filter(a => a.annotations.readOnlyHint).map(a => a.name);
-  assert.deepEqual([...new Set(tools)].sort(), reads.filter(n => n !== "get_approval").sort());
+  // The isolated reviewer has no pending request and cannot prepare posts.
+  assert.deepEqual([...new Set(tools)].sort(),
+    reads.filter(n => !["get_approval", "preview_post"].includes(n)).sort());
+  assert.match(positive[2].prompt, /saved Instagram caption/);
+  assert.match(positive[2].expected_behavior, /Which cup would you reach for first/);
+  for (const skill of [named, read(direct + "skills/wispu/guides/publishing.md")]) {
+    assert.match(skill, /preview_post. requires\s+Editor write/);
+    assert.match(skill, /rendered preview/);
+  }
   assert.ok(negative.every(c => !c.tools_triggered));
   assert.match(positive[0].expected_behavior, /Leave the review unchanged/);
   assert.match(positive[1].expected_behavior, /How to choose a glaze/);

@@ -10,6 +10,13 @@ conversation, after they saw the preview. Follow the [publishing workflow](../wo
 with their status, text, media and revision. In clients with screens it shows
 the week calendar.
 
+## Read a saved draft
+
+For a caption or script, use `list_editorial_variations(work_id)` and quote
+the requested saved field. A native `preview_post` requires Editor write
+access and publishing permissions. If unavailable, offer to read the saved
+text. Never describe it as a rendered preview or use it to authorize a post.
+
 ## Prepare and publish
 
 1. `list_editorial_publication_accounts` lists the Brand's connected

@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 const root = new URL("../plugins/wispu-openai/", import.meta.url);
 const source = (path) => readFileSync(new URL(path, root), "utf8");
@@ -37,6 +37,19 @@ export function reviewFiles() {
   };
 }
 
+// Validate the final ZIP without extracting any archive-controlled paths.
+// Refuse duplicate entries, extra files and stale bytes from a prior release.
+export function checkArchive(path) {
+  const files = reviewFiles();
+  const listing = execFileSync("unzip", ["-Z1", resolve(path)], { encoding: "utf8" });
+  const names = listing.trimEnd().split("\n");
+  assert.deepEqual(names.sort(), Object.keys(files).sort(), "Unexpected review archive entries");
+  for (const [name, body] of Object.entries(files)) {
+    const bytes = execFileSync("unzip", ["-p", resolve(path), name]);
+    assert.ok(bytes.equals(Buffer.from(body)), "Review archive mismatch in " + name);
+  }
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const output = process.argv[2];
   if (!output?.endsWith(".zip")) throw Error("Supply a new .zip path");
@@ -51,6 +64,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       cwd: dir,
     });
     writeFileSync(output, zip, { flag: "wx" });
+    checkArchive(output);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
