@@ -124,6 +124,51 @@
     }
   },
   {
+    "name": "archive_brand_memory",
+    "title": "Archive shared memory",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "memory_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Latest revision from get_brand_memory. Read again after a conflict."
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "required": [
+        "brand",
+        "memory_id",
+        "expected_revision",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "archive_content_idea",
     "title": "Archive content idea",
     "annotations": {
@@ -856,9 +901,10 @@
             "lead-magnets",
             "products",
             "writing-examples",
-            "sources"
-          ],
-          "description": "Where the instruction belongs: fundamentals, pillars, segments, lead-magnets, products, writing-examples or sources."
+            "sources",
+            "authors",
+            "competitors"
+          ]
         },
         "title": {
           "type": "string",
@@ -892,6 +938,165 @@
           ],
           "description": "An https page the instruction comes from, or null."
         },
+        "profile": {
+          "description": "Author fields: role, expertise, credentials, voice, examples, unknowns. Competitor fields: segments, positioning, strengths, weaknesses, differences, objections, pricing, verified (date), internal. Never quote internal research.",
+          "type": "object",
+          "properties": {
+            "role": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            "expertise": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            "credentials": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            "voice": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            "examples": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            "unknowns": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            "segments": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            "positioning": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            "strengths": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            "weaknesses": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            "differences": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            "objections": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            "pricing": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            "verified": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            },
+            "internal": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            }
+          },
+          "additionalProperties": false
+        },
+        "settings": {
+          "type": "object",
+          "properties": {
+            "tags": {
+              "maxItems": 7,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "brand",
+                  "social",
+                  "blog",
+                  "email",
+                  "sales",
+                  "products",
+                  "audience"
+                ]
+              }
+            },
+            "pinned": {
+              "type": "boolean"
+            },
+            "evidence": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "context_element_id": {
+              "description": "An existing Context source or writing example in this Brand. Correct the original through update_context_element.",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "starts_at": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "expires_at": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "tags",
+            "pinned"
+          ]
+        },
         "element_type": {
           "description": "Required for agent-created instructions. Use element_type from get_context_element_guide.",
           "anyOf": [
@@ -910,7 +1115,9 @@
                 "lead_magnet",
                 "customer_segment",
                 "brand_voice",
-                "source"
+                "source",
+                "author",
+                "competitor"
               ]
             },
             {
@@ -2131,7 +2338,7 @@
           "description": "The Brand code from list_brands."
         },
         "task": {
-          "description": "The piece you are about to write, in your words (the text you would pass to search_brain as query), e.g. \"Instagram post announcing the March course\". Without it the pack returns the documents only and runs no search.",
+          "description": "The piece you are about to write, in your words (the text you would pass to search_brain as query), e.g. \"Instagram post announcing the March course\". Without it the pack returns documents and pinned memories without searching other sources.",
           "type": "string",
           "minLength": 2,
           "maxLength": 2000
@@ -2168,6 +2375,43 @@
       ]
     },
     "directory": true
+  },
+  {
+    "name": "get_brand_memory",
+    "title": "Read a Brand memory",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "memory_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "required": [
+        "brand",
+        "memory_id"
+      ],
+      "additionalProperties": false
+    }
   },
   {
     "name": "get_content_analysis",
@@ -2335,6 +2579,13 @@
           "format": "uuid",
           "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
         },
+        "profile": {
+          "type": "string",
+          "enum": [
+            "author",
+            "competitor"
+          ]
+        },
         "idempotency_key": {
           "type": "string",
           "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
@@ -2382,7 +2633,9 @@
             "content_pillar",
             "lead_magnet",
             "customer_segment",
-            "brand_voice"
+            "brand_voice",
+            "author",
+            "competitor"
           ],
           "description": "The kind of instruction, as element_type in list_context_elements."
         },
@@ -4242,6 +4495,119 @@
     }
   },
   {
+    "name": "list_brand_memories",
+    "title": "List shared Brand memories",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "view": {
+          "default": "current",
+          "type": "string",
+          "enum": [
+            "current",
+            "archived"
+          ]
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "communication",
+            "fact",
+            "decision",
+            "preference",
+            "sales",
+            "procedure",
+            "learning",
+            "author",
+            "competitor"
+          ]
+        },
+        "search": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "after": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "brand"
+      ]
+    }
+  },
+  {
+    "name": "list_brand_memory_versions",
+    "title": "Read memory history",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "memory_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,15}$"
+            }
+          ]
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "required": [
+        "brand",
+        "memory_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "list_brand_modules",
     "title": "List Brand modules",
     "annotations": {
@@ -4553,7 +4919,9 @@
             "lead-magnets",
             "products",
             "writing-examples",
-            "sources"
+            "sources",
+            "authors",
+            "competitors"
           ]
         },
         "search": {
@@ -6639,6 +7007,43 @@
     }
   },
   {
+    "name": "recall_brand_memories",
+    "title": "Recall memories for a task",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "task": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2000
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "required": [
+        "brand",
+        "task"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "reconcile_context_ai_task",
     "title": "Reconcile Context AI task",
     "annotations": {
@@ -6720,6 +7125,248 @@
         "brand",
         "work_item_id",
         "outcome",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "remember_brand_memory",
+    "title": "Remember shared memory",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "entry": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "type": "string",
+              "enum": [
+                "communication",
+                "fact",
+                "decision",
+                "preference",
+                "sales",
+                "procedure",
+                "learning",
+                "author",
+                "competitor"
+              ]
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 140,
+              "description": "Stable subject within this category. Use the person's or competitor's name for a Context card."
+            },
+            "content": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "description": "One shared rule, fact or decision. For an author give the approved biography. For a competitor only include customer-safe wording."
+            },
+            "tags": {
+              "maxItems": 7,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "brand",
+                  "social",
+                  "blog",
+                  "email",
+                  "sales",
+                  "products",
+                  "audience"
+                ]
+              }
+            },
+            "pinned": {
+              "type": "boolean"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "draft",
+                "ready"
+              ]
+            },
+            "source_url": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1024,
+                  "format": "uri"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "context_element_id": {
+              "description": "An existing Context source or writing example in this Brand. Correct the original through update_context_element.",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "starts_at": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "expires_at": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "profile": {
+              "description": "Author fields: role, expertise, credentials, voice, examples, unknowns. Competitor fields: segments, positioning, strengths, weaknesses, differences, objections, pricing, verified (date), internal. Never quote internal research.",
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "expertise": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "credentials": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "voice": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "examples": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "unknowns": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "segments": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "positioning": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "strengths": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "weaknesses": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "differences": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "objections": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "pricing": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "verified": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                },
+                "internal": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "category",
+            "title",
+            "content",
+            "tags",
+            "pinned",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "required": [
+        "brand",
+        "entry",
         "idempotency_key"
       ],
       "additionalProperties": false
@@ -7960,6 +8607,51 @@
     }
   },
   {
+    "name": "restore_brand_memory",
+    "title": "Restore shared memory",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "memory_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Latest revision from get_brand_memory. Read again after a conflict."
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "required": [
+        "brand",
+        "memory_id",
+        "expected_revision",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "restore_content_idea",
     "title": "Restore content idea",
     "annotations": {
@@ -8893,6 +9585,261 @@
       "required": [
         "folder_id",
         "name",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "update_brand_memory",
+    "title": "Update shared memory",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "memory_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Latest revision from get_brand_memory. Read again after a conflict."
+        },
+        "entry": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "type": "string",
+              "enum": [
+                "communication",
+                "fact",
+                "decision",
+                "preference",
+                "sales",
+                "procedure",
+                "learning",
+                "author",
+                "competitor"
+              ]
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 140,
+              "description": "Stable subject within this category. Use the person's or competitor's name for a Context card."
+            },
+            "content": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800,
+              "description": "One shared rule, fact or decision. For an author give the approved biography. For a competitor only include customer-safe wording."
+            },
+            "tags": {
+              "maxItems": 7,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "brand",
+                  "social",
+                  "blog",
+                  "email",
+                  "sales",
+                  "products",
+                  "audience"
+                ]
+              }
+            },
+            "pinned": {
+              "type": "boolean"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "draft",
+                "ready"
+              ]
+            },
+            "source_url": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1024,
+                  "format": "uri"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "context_element_id": {
+              "description": "An existing Context source or writing example in this Brand. Correct the original through update_context_element.",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "starts_at": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "expires_at": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "profile": {
+              "description": "Author fields: role, expertise, credentials, voice, examples, unknowns. Competitor fields: segments, positioning, strengths, weaknesses, differences, objections, pricing, verified (date), internal. Never quote internal research.",
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "expertise": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "credentials": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "voice": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "examples": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "unknowns": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "segments": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "positioning": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "strengths": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "weaknesses": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "differences": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "objections": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "pricing": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "verified": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                },
+                "internal": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "category",
+            "title",
+            "content",
+            "tags",
+            "pinned",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "required": [
+        "brand",
+        "memory_id",
+        "expected_revision",
+        "entry",
         "idempotency_key"
       ],
       "additionalProperties": false
