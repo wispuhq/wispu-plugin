@@ -201,3 +201,11 @@ test("direct skill limits preview offers before loading the publishing guide", (
   assert.match(guidance, /read-only access, offer to read saved text/);
   assert.match(guidance, /native preview requires Editor write\s+access and publishing permissions/);
 });
+
+test("the standalone Claude plugin carries its own installation guide", () => {
+  const guide = read(direct + "README.md");
+  assert.ok(guide.trim().split(/\s+/).length >= 40);
+  assert.match(guide, /wispu\.app\/docs\/mcp/);
+  assert.match(guide, /\/wispu:wispu/);
+  assert.doesNotMatch(guide, /juniper-review@|review pass/i);
+});
