@@ -7,6 +7,15 @@ on the permissions granted to your connection.
 
 ## Get started
 
+To install the published version from the Wispu marketplace in Claude Code,
+run this command in the chat.
+
+```text
+/plugin install wispu --marketplace wispuhq/wispu-plugin
+```
+
+If you already installed a private review build, keep that version for testing.
+
 1. Install the plugin in Claude and connect to Wispu. Check that the sign-in
    page is on **wispu.app**. Review the account and access before allowing it.
 2. Ask a question in a new conversation. In Claude Code, select the Wispu skill
