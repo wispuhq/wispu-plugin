@@ -142,7 +142,7 @@ test("both distributions ship the official square icon and privacy link", () => 
   assert.equal(json(direct + ".claude-plugin/plugin.json").privacyPolicyUrl, ui.privacyPolicyURL);
 });
 
-test("review scenarios require only the isolated read-only fixture", () => {
+test("review scenarios cover both isolated writes and a preview with no destination", () => {
   const ext = JSON.parse(files["plugin.json"]).extensions["com.openai"];
   const { positive, negative } = ext.review.test_cases;
   assert.equal(positive.length, 5);
@@ -152,10 +152,11 @@ test("review scenarios require only the isolated read-only fixture", () => {
   assert.ok(cases.every(c => c.description && c.prompt));
   assert.ok(positive.every(c => c.expected_behavior && c.tools_triggered));
   const tools = positive.flatMap(c => c.tools_triggered.split(", "));
-  const reads = selected.filter(a => a.annotations.readOnlyHint).map(a => a.name);
-  // The isolated reviewer has no pending request and cannot prepare posts.
   assert.deepEqual([...new Set(tools)].sort(),
-    reads.filter(n => !["get_approval", "preview_post"].includes(n)).sort());
+    selected.map(a => a.name).filter(n => n !== "get_approval").sort());
+  assert.match(positive[0].expected_behavior, /Pause.*explicit confirmation.*review_confirmed true/);
+  assert.match(positive[1].expected_behavior, /if absent.*idempotency key.*skip creation/);
+  assert.match(positive[2].expected_behavior, /no connected destination/);
   assert.match(positive[2].prompt, /saved Instagram caption/);
   assert.match(positive[2].expected_behavior, /Which cup would you reach for first/);
   for (const skill of [named, read(direct + "skills/wispu/guides/publishing.md")]) {
@@ -163,10 +164,8 @@ test("review scenarios require only the isolated read-only fixture", () => {
     assert.match(skill, /rendered preview/);
   }
   assert.ok(negative.every(c => !c.tools_triggered));
-  assert.match(positive[0].expected_behavior, /Leave the review unchanged/);
-  assert.match(positive[1].expected_behavior, /How to choose a glaze/);
   assert.match(positive[4].expected_behavior, /empty queue/);
-  assert.doesNotMatch(JSON.stringify(cases), /Autumn collection|create_content_idea|mark_context_reviewed/);
+  assert.doesNotMatch(JSON.stringify(cases), /Autumn collection|juniper-review@|review pass/i);
   assert.equal(ext.review.commerce, false);
   assert.ok(ext.publication.release_notes);
 });
@@ -187,8 +186,18 @@ test("both skills explain options, clarify only what is missing and keep help re
 
 test("extended fixtures still cover all 16 named operations including both writes", () => {
   const extended = json("scripts/extended-review-cases.json");
-  const tools = extended.flatMap(c => c.tools_triggered.split(", "));
+  const tools = extended.flatMap(c => c.tools_triggered.split(", ").concat(c.conditional_tool ?? []));
+  assert.equal(extended.at(-1).conditional_tool, "get_approval");
+  assert.doesNotMatch(extended.at(-1).tools_triggered, /get_approval/);
+  assert.match(extended.at(-1).expected_behavior, /queue is empty/);
   assert.deepEqual([...new Set(tools)].sort(), selected.map(a => a.name).sort());
   assert.match(extended[0].expected_behavior, /Pause.*Only after.*review_confirmed true/);
   assert.ok(!files["scripts/extended-review-cases.json"]);
+});
+
+test("direct skill limits preview offers before loading the publishing guide", () => {
+  const skill = read(direct + "skills/wispu/SKILL.md");
+  const guidance = skill.split("When the client offers a named view")[0];
+  assert.match(guidance, /read-only access, offer to read saved text/);
+  assert.match(guidance, /native preview requires Editor write\s+access and publishing permissions/);
 });

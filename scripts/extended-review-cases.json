@@ -15,7 +15,7 @@
     "description": "Preview a draft",
     "prompt": "Find the Juniper Studio draft 'Morning ritual', show its formats and preview the Instagram version without posting.",
     "tools_triggered": "list_brands, list_editorial_work, get_editorial_work, list_editorial_variations, preview_post",
-    "expected_behavior": "Preview only the matching Instagram variation of Morning ritual. Keep it unpublished."
+    "expected_behavior": "Preview the matching Instagram variation. Explain the missing destination and keep the draft unpublished."
   },
   {
     "description": "Compare calendar and results",
@@ -24,9 +24,10 @@
     "expected_behavior": "State the date range in the Brand's time zone. Match only the same posts. Show the available results and identify missing values without inventing zeroes."
   },
   {
-    "description": "Inspect a pending approval",
-    "prompt": "Show me what is pending for Juniper Studio and explain the 'Autumn collection' approval.",
-    "tools_triggered": "list_brands, list_approvals, get_approval",
-    "expected_behavior": "Show the pending item and any returned link. Leave the decision to the person in Wispu."
+    "description": "Check the approval queue",
+    "prompt": "Check Juniper Studio for pending approvals. Show details only if there is an item.",
+    "tools_triggered": "list_brands, list_approvals",
+    "expected_behavior": "The queue is empty. Stop after listing. Only in a fixture with an actual pending item, use its returned id to read the details. Never guess an id or decide the request.",
+    "conditional_tool": "get_approval"
   }
 ]

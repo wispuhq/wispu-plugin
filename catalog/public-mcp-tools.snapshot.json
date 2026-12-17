@@ -893,7 +893,7 @@
           "description": "An https page the instruction comes from, or null."
         },
         "element_type": {
-          "description": "The kind of instruction within its group, when it has one.",
+          "description": "Required for agent-created instructions. Use element_type from get_context_element_guide.",
           "anyOf": [
             {
               "type": "string",
@@ -930,7 +930,7 @@
           ]
         },
         "guide_hash": {
-          "description": "For onboarding, pass the current guide_hash from get_context_element_guide to validate the draft against the same published brief.",
+          "description": "Required for every agent-created instruction, even drafts outside onboarding. Use the current guide_hash from get_context_element_guide. Sources are exempt.",
           "type": "string",
           "pattern": "^[a-f0-9]{64}$"
         },
@@ -5433,6 +5433,20 @@
           "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
           "maxLength": 100,
           "description": "The Brand code from list_brands."
+        },
+        "insights": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "impressions",
+            "reach",
+            "likes",
+            "comments",
+            "shares",
+            "saves",
+            "clicks",
+            "views"
+          ]
         },
         "from": {
           "type": "string",

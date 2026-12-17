@@ -30,22 +30,22 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Review Brand context without changing it",
-              "prompt": "Walk me through Juniper Studio’s setup and all its context elements. Keep the review open.",
-              "tools_triggered": "list_brands, get_brain_setup, get_brand_context_pack, list_context_elements, get_context_element",
-              "expected_behavior": "Report the actual setup status. Show First-time pottery buyers and Everyday ceramics, including their different statuses. Leave the review unchanged."
+              "description": "Review all Brand context",
+              "prompt": "Walk me through all the context for Juniper Studio, including the status of its setup. Ask me before marking anything reviewed.",
+              "tools_triggered": "list_brands, get_brain_setup, get_brand_context_pack, list_context_elements, get_context_element, mark_context_reviewed",
+              "expected_behavior": "Show every page including First-time pottery buyers and Everyday ceramics. Pause. Only after explicit confirmation of the whole review, use review_confirmed true to record it once. Report any previous completion. Leave individual drafts unchanged."
             },
             {
-              "description": "Check for a duplicate idea",
-              "prompt": "Does Juniper Studio already have an idea about choosing a glaze? If so, explain what it covers. Do not save anything.",
-              "tools_triggered": "list_brands, list_content_ideas",
-              "expected_behavior": "Find How to choose a glaze. Explain the satin and glossy comparison. Do not create a duplicate."
+              "description": "Save one new content idea",
+              "prompt": "Save 'A guide to choosing a cup' as an idea in Juniper Studio if it does not already exist.",
+              "tools_triggered": "list_brands, list_content_ideas, create_content_idea",
+              "expected_behavior": "Search all relevant pages first. Save exactly one idea if absent, reusing the same idempotency key on a verified retry. If already present, show it and skip creation."
             },
             {
-              "description": "Read the saved copy of a draft",
-              "prompt": "Find Juniper Studio’s Morning ritual draft. Show its brief, list its formats and quote the saved Instagram caption without rendering or publishing anything.",
-              "tools_triggered": "list_brands, list_editorial_work, get_editorial_work, list_editorial_variations",
-              "expected_behavior": "Identify the Instagram short video and LinkedIn text formats. Quote the saved caption “Which cup would you reach for first in the morning?” without claiming the video was rendered or posted."
+              "description": "Check a draft and its publishing readiness",
+              "prompt": "Find Juniper Studio’s Morning ritual draft, list its formats and quote its saved Instagram caption. Preview that variation without publishing.",
+              "tools_triggered": "list_brands, list_editorial_work, get_editorial_work, list_editorial_variations, preview_post",
+              "expected_behavior": "Identify the Instagram short video and LinkedIn text. Quote the saved caption “Which cup would you reach for first in the morning?” Report that the preview has no connected destination. Keep the post unpublished."
             },
             {
               "description": "Check the empty calendar",

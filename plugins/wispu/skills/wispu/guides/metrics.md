@@ -17,8 +17,10 @@ figure that could not be read is left out, never shown as zero.
   totals (`kind` `posts` or `followers`). Read each total with its coverage: a
   total without it may be a partial sum.
 - Posts published from Wispu: `get_social_publication_outcomes(from, to)`.
-- Per post across channels: `list_post_metrics(from, to, sort_by, order, networks)`
-  for up to 92 days. In clients with screens it shows the post metrics.
+- Per post across channels: `list_post_metrics(from, to, sort_by, order, networks, insights)`
+  for up to 92 days. Set `insights` to auto or a specific counter for
+  per-channel highlights on the first page. Keep missing values separate
+  from measured zeros. Exclude historical fallback values from rankings.
 - One account: `list_social_analytics_accounts` gives each account's
   connection id and account key. Then
   `get_social_analytics_report(connection_id, account_key, from, to, top_limit)`

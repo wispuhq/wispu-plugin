@@ -56,6 +56,10 @@ only when requested. Use the module guides for specific operations as needed.
 - Only for an explicit request to schedule or publish: follow [publish](workflows/publish.md).
 - Also available: [context](guides/context.md), [priorities](guides/control-center.md), [approvals](guides/approvals.md).
 
+For read-only access, offer to read saved text instead of rendering a
+preview, approving or publishing. A native preview requires Editor write
+access and publishing permissions. Keep help within the current scope.
+
 When the client offers a named view, use it directly if helpful:
 `list_publications`, `list_post_metrics`, `preview_post` or `get_approval`.
 Avoid repeating the screen or fetching it twice. Otherwise summarize the read.

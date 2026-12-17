@@ -51,9 +51,11 @@ Quote what the tools return. Do not add facts.
   magnet, read `get_context_element_guide(element_type)`: its sections, word
   limit, language and brief. A ready element that misses its sections or
   goes over the limit is refused.
-- `create_context_element(group, title, content_md, status, source_url, element_type, note)`
-  saves a new element. Use `status` draft unless the person wants it used
-  now: only ready elements go into what Wispu writes.
+- `create_context_element(group, title, content_md, status, source_url, element_type, guide_hash, note)`
+  saves a new element. For every instruction, including drafts outside onboarding,
+  pass the current `group`, `element_type` and `guide_hash` returned by
+  `get_context_element_guide`. Sources are exempt. Default to draft unless
+  the person asks to use the element now. Only ready elements inform new copy.
 - `update_context_element(element_id, expected_revision, title, content_md, status, note, guide_hash, guide_element_type)`,
   `archive_context_element(element_id, expected_revision, note)` and
   `restore_context_element(element_id, expected_revision, version_revision, note)`
