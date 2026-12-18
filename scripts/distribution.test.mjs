@@ -209,3 +209,12 @@ test("the standalone Claude plugin carries its own installation guide", () => {
   assert.match(guide, /\/wispu:wispu/);
   assert.doesNotMatch(guide, /juniper-review@|review pass/i);
 });
+
+test("the direct skill checks connectivity and reviewer limits before workflows", () => {
+  const section = read(direct + "skills/wispu/SKILL.md").split("## Choose a workflow privately")[0];
+  assert.match(section, /If none are connected, say so and stop/);
+  assert.match(section, /simulated tool calls, local paths or invocation markup/);
+  assert.match(section, /Juniper Studio reviewer connection/);
+  assert.match(section, /A read-only grant permits neither/);
+  assert.match(section, /before consulting a workflow/);
+});
