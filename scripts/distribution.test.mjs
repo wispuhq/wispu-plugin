@@ -138,6 +138,7 @@ test("both distributions ship the official square icon and privacy link", () => 
   const ui = json(pkg + "plugin.json").extensions["com.openai"].interface;
   assert.equal(ui.composerIcon, "./assets/icon.png");
   assert.equal(ui.logo, ui.composerIcon);
+  assert.equal(ui.supportURL, "https://wispu.app/contact");
   assert.equal(ui.privacyPolicyURL, "https://wispu.app/legal/privacy");
   assert.equal(json(direct + ".claude-plugin/plugin.json").privacyPolicyUrl, ui.privacyPolicyURL);
 });
@@ -167,6 +168,7 @@ test("review scenarios cover both isolated writes and a preview with no destinat
   assert.match(positive[4].expected_behavior, /empty queue/);
   assert.doesNotMatch(JSON.stringify(cases), /Autumn collection|juniper-review@|review pass/i);
   assert.equal(ext.review.commerce, false);
+  assert.deepEqual(ext.publication.countries, []);
   assert.ok(ext.publication.release_notes);
 });
 

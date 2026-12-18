@@ -16,6 +16,7 @@
           "Write"
         ],
         "websiteURL": "https://wispu.app",
+        "supportURL": "https://wispu.app/contact",
         "privacyPolicyURL": "https://wispu.app/legal/privacy",
         "termsOfServiceURL": "https://wispu.app/legal/terms",
         "defaultPrompt": [
@@ -79,6 +80,7 @@
         "commerce_description": "The plugin does not offer checkout or process payments."
       },
       "publication": {
+        "countries": [],
         "release_notes": "One Wispu skill for Brand context, ideas, draft previews, results and pending approvals. Saving an idea and recording a complete context review are the only changes supported."
       }
     }
