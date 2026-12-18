@@ -7,7 +7,7 @@ before you write or design for a new Brand. The person can start it with
 ## Read the procedure
 
 Read `get_brain_setup` for the ordered steps `context_review`, `look`,
-`references` and `style`. Follow the returned requirements for this Brand.
+`references` and **style**. Follow the returned requirements for this Brand.
 Each step includes the following fields.
 
 - `label`: the step's name. Use it when you talk to the person.
