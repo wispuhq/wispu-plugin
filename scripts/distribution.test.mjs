@@ -178,6 +178,8 @@ test("both skills explain options, clarify only what is missing and keep help re
   assert.match(help, /one focused question/);
   assert.match(help, /two relevant examples in the person's language/);
   assert.match(help, /current permissions/);
+  assert.match(help, /entire reply must be the exact stored text/);
+  assert.match(help, /status, explanations and follow-up questions unless explicitly requested/);
   assert.match(help, /ask just for that detail/);
   assert.match(help, /do not run the examples, make changes or start paid work/);
   assert.match(help, /safe alternative/);
