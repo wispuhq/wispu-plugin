@@ -4041,6 +4041,14 @@
             }
           ]
         },
+        "channel": {
+          "description": "email or social, only when the person named it. Without it no editorial rules are returned.",
+          "type": "string",
+          "enum": [
+            "email",
+            "social"
+          ]
+        },
         "keys": {
           "description": "Only these documents, comma-separated: brand_voice, icp, offerings, messaging. All of them by default.",
           "type": "string",
@@ -4561,6 +4569,82 @@
         "variation_id"
       ],
       "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_editorial_preference_receipt",
+    "title": "Check a lost editorial write",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "correction_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[^\\s\\p{Cc}]+$"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "required": [
+        "brand",
+        "correction_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_editorial_preferences",
+    "title": "Read editorial preferences for a channel",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "email",
+            "social"
+          ]
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "brand"
+      ]
     }
   },
   {
@@ -7902,6 +7986,98 @@
     }
   },
   {
+    "name": "list_editorial_preference_history",
+    "title": "Read editorial preference history",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "email",
+            "social"
+          ]
+        },
+        "key": {
+          "type": "string",
+          "enum": [
+            "address",
+            "emoji",
+            "length"
+          ]
+        },
+        "max_revisions": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,2}$"
+            }
+          ]
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "required": [
+        "brand",
+        "channel",
+        "key"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "list_editorial_preferences",
+    "title": "Review editorial preferences",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "brand"
+      ]
+    }
+  },
+  {
     "name": "list_editorial_publication_accounts",
     "title": "List Editor publication accounts",
     "annotations": {
@@ -11012,6 +11188,14 @@
           "type": "string",
           "minLength": 2,
           "maxLength": 2000
+        },
+        "channel": {
+          "description": "email or social: also return the Brand's learned editorial rules for that channel only.",
+          "type": "string",
+          "enum": [
+            "email",
+            "social"
+          ]
         },
         "idempotency_key": {
           "type": "string",
@@ -15190,6 +15374,107 @@
         "document_id",
         "styleId",
         "idempotency_key"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "set_editorial_preference",
+    "title": "Learn a Brand editorial preference",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100,
+          "description": "The Brand code from list_brands."
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "email",
+            "social"
+          ],
+          "description": "The channel the person named. Never infer it."
+        },
+        "key": {
+          "type": "string",
+          "enum": [
+            "address",
+            "emoji",
+            "length"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "enum": [
+            "tu",
+            "vos",
+            "usted",
+            "none",
+            "moderate",
+            "short",
+            "medium",
+            "long"
+          ]
+        },
+        "signal": {
+          "type": "string",
+          "enum": [
+            "standing_rule",
+            "repeated_edit"
+          ],
+          "description": "standing_rule: the person stated a lasting Brand rule. repeated_edit: two matching corrections on different pieces in one session."
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999999,
+          "description": "key_revisions[key] from get_editorial_preferences."
+        },
+        "source_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "source_version from the same read."
+        },
+        "read_receipt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "read_receipt from the same read, valid for five minutes."
+        },
+        "correction_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[^\\s\\p{Cc}]+$",
+          "description": "Unique per correction event. Reuse it only to retry the identical request."
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+          "description": "A unique id for this request; reuse it only to retry the same request."
+        }
+      },
+      "required": [
+        "brand",
+        "channel",
+        "key",
+        "value",
+        "signal",
+        "expected_revision",
+        "source_version",
+        "read_receipt",
+        "correction_id"
       ],
       "additionalProperties": false
     }
